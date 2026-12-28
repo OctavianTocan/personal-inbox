@@ -1,0 +1,434 @@
+/// Structural reading model, ported to Blood; Unicode offsets are UTF-8 bytes
+/// on the wire and the original trigger thresholds count UTF-16 code units.
+/// Actual browser text width sets the short-sentence gate. No fixed physical wraps.
+namespace reading
+
+@derive(Copy)
+struct Span { start: u64, end: u64, depth: u64 = 0 }
+const SUB: str = " because since although though while whereas unless until if when whenever which who whom whose where before after once "
+const COORD: str = " and but or so yet nor "
+const ADV: str = " however therefore thus also instead otherwise meanwhile then still besides moreover furthermore anyway "
+const NEG: str = " not no never nor none nothing nobody nowhere cannot can't won't don't doesn't didn't isn't aren't wasn't weren't shouldn't wouldn't couldn't haven't hasn't hadn't without "
+
+fn units(s: str, a: u64, b: u64) -> u64 {
+    let count = 0u64
+    let at = a
+    while at < b {
+        let c = std.text.decode_char_bounded(s, at, b)
+        count += if c.c > 65535 { 2u64 } else { 1u64 }
+        at += c.len
+    }
+    count
+}
+fn space(s: str, at: u64, end: u64) -> bool {
+    if at >= end { false } else { std.text.is_whitespace(std.text.decode_char_bounded(s, at, end).c) }
+}
+fn next(s: str, at: u64, end: u64) -> u64 {
+    at + std.text.decode_char_bounded(s, at, end).len
+}
+fn word_set(set: str, word: str) -> bool {
+    if word.is_empty() { false } else { set.contains(" $word ") }
+}
+fn bare(s: str, a: u64, b: u64) -> str {
+    let raw = std.text.ascii_lower_str(s[a..b].clone())
+    let from = 0u64
+    let to = raw.len()
+    while from < to && !std.text.is_ascii_lower(raw.byte(from)) { from += 1u64 }
+    while to > from {
+        let c = raw.byte(to - 1u64)
+        if std.text.is_ascii_lower(c) || c == 39u8 { break }
+        to -= 1u64
+    }
+    let out = ""
+    let i = from
+    while i < to {
+        let d = std.text.decode_char_bounded(raw, i, to)
+        if d.c == 8217 { out.push("'") } else { out.push(raw[i..i+d.len]) }
+        i += d.len
+    }
+    out
+}
+fn words(s: str, p: Span) -> Vec<Span> {
+    let out: Vec<Span> = []
+    let i = p.start
+    while i < p.end {
+        while i < p.end && space(s,i,p.end) { i = next(s,i,p.end) }
+        let start = i
+        while i < p.end && !space(s,i,p.end) { i = next(s,i,p.end) }
+        if i > start { out.push(Span { start, end: i }) }
+    }
+    out
+}
+fn upper(c: std.text.Char) -> bool {
+    std.text.upper_char(c) == c && std.text.lower_char(c) != c
+}
+fn lower(c: std.text.Char) -> bool {
+    std.text.lower_char(c) == c && std.text.upper_char(c) != c
+}
+fn sentence_end(c: std.text.Char) -> bool { c == 46 || c == 33 || c == 63 || c == 8230 }
+fn closing(c: std.text.Char) -> bool { c == 34 || c == 8221 || c == 8217 || c == 39 || c == 41 || c == 93 }
+fn opening(c: std.text.Char) -> bool { c == 34 || c == 8220 || c == 8216 || c == 40 || c == 91 }
+fn trailing_punct(c: std.text.Char) -> bool { c == 44 || c == 59 || c == 58 || c == 8212 || c == 8211 }
+fn abbreviation(s: str, a: u64, b: u64, after: std.text.Char) -> bool {
+    let w = words(s, Span { start:a, end:b })
+    if w.is_empty() { return false }
+    let last = w[w.len()-1u64]
+    let r = std.text.ascii_lower_str(s[last.start..last.end].clone())
+    for ab in ["e.g.","i.e.","etc.","vs.","mr.","mrs.","ms.","dr.","st.","jr.","sr.","inc.","ltd.","co.","approx.","vol.","u.s.","a.m.","p.m."] {
+        if r == ab { return true }
+    }
+    if (r == "no." || r == "fig.") && after>=48 && after<=57 { return true }
+    if units(s,last.start,last.end)==2u64 && r.ends_with(".") &&
+        upper(std.text.decode_char_bounded(s,last.start,last.end).c) { return true }
+    false
+}
+fn sentences(s: str) -> Vec<Span> {
+    let out: Vec<Span> = []
+    let start = 0u64
+    let at = 0u64
+    while at < s.len() {
+        let d = std.text.decode_char_bounded(s,at,s.len())
+        if d.c==57345 {
+            let end = at+d.len
+            if end < s.len() { out.push(Span { start, end }); start=end }
+            at=end
+            continue
+        }
+        if !std.text.is_whitespace(d.c) { at+=d.len; continue }
+        let gap=at
+        let end=next(s,at,s.len())
+        while end<s.len() && space(s,end,s.len()) { end=next(s,end,s.len()) }
+        at=end
+        if gap==start || end>=s.len() { continue }
+        let before=std.text.char_start_before(s,gap)
+        let c=std.text.decode_char_bounded(s,before,gap).c
+        while before>start && closing(c) {
+            before=std.text.char_start_before(s,before)
+            c=std.text.decode_char_bounded(s,before,gap).c
+        }
+        if !sentence_end(c) { continue }
+        let look=std.text.decode_char_bounded(s,end,s.len())
+        if opening(look.c) && end+look.len<s.len() { look=std.text.decode_char_bounded(s,end+look.len,s.len()) }
+        let initial=look.c
+        if !(upper(initial)||(initial>=48&&initial<=57)||initial==57344||initial>=127744) { continue }
+        if abbreviation(s,start,gap,initial) { continue }
+        out.push(Span { start, end })
+        start=end
+    }
+    if start<s.len() { out.push(Span { start, end:s.len() }) }
+    out
+}
+fn clauses(s: str, p: Span) -> Vec<Span> {
+    let ws=words(s,p)
+    let out: Vec<Span> = []
+    if ws.is_empty() { return out }
+    let part_end=ws[ws.len()-1u64].end
+    let present=false
+    let start=0u64
+    let depth=0u64
+    for i in 0u64..ws.len() {
+        let w=ws[i]
+        let plain=bare(s,w.start,w.end)
+        let co=word_set(COORD,plain)
+        let sub=word_set(SUB,plain)
+        if present && (co||sub||word_set(ADV,plain)) &&
+            units(s,start,w.start) >= (if co {24u64}else{14u64}) &&
+            units(s,w.start,part_end)>=14u64 {
+            out.push(Span { start, end:w.start, depth })
+            depth=if sub { if depth<2u64 {depth+1u64}else{2u64} } else {1u64}
+            present=false
+        }
+        if !present {start=w.start;present=true}
+        let last=std.text.decode_char_bounded(s,std.text.char_start_before(s,w.end),w.end).c
+        if i+1u64<ws.len() && trailing_punct(last) &&
+            units(s,start,w.end)>=18u64 && units(s,w.end,part_end)>=12u64 {
+            out.push(Span {start,end:ws[i+1u64].start,depth})
+            if depth<1u64 {depth=1u64}
+            present=false
+        }
+    }
+    if present {out.push(Span {start,end:part_end,depth})}
+    let cursor=out.len()
+    while cursor>1u64 {
+        cursor-=1u64
+        if units(s,out[cursor].start,out[cursor].end)<10u64 {
+            out[cursor-1u64].end=out[cursor].end
+            out[cursor].start=out[cursor].end
+        }
+    }
+    let merged:Vec<Span>=[]
+    for line in out {if line.start<line.end{merged.push(line)}}
+    merged
+}
+fn asides(s: str,p: Span) -> Vec<Span> {
+    let found:Vec<Span>=[]
+    let at=p.start
+    while at<p.end {
+        if s.byte(at)!=40u8 { at=next(s,at,p.end);continue }
+        let start=at
+        at+=1u64
+        if start>p.start && !space(s,std.text.char_start_before(s,start),p.end) {continue}
+        let depth=1u64
+        let b=at
+        while b<p.end && depth>0u64 {
+            let ch=s.byte(b)
+            if ch==40u8 {depth+=1u64}
+            if ch==41u8 {depth-=1u64}
+            b=next(s,b,p.end)
+        }
+        if depth!=0u64 || units(s,start,b)<16u64 {continue}
+        while b<p.end && !space(s,b,p.end) && std.text.decode_char_bounded(s,b,p.end).c!=57344 {b=next(s,b,p.end)}
+        found.push(Span{start,end:b})
+        at=b
+    }
+    found
+}
+fn add_prose(s:str,p:Span,mut lines:Vec<Span>,mut last_depth:u64) {
+    for line in clauses(s,p) {
+        let depth=if lines.is_empty(){0u64}else{if line.depth>0u64{line.depth}else{1u64}}
+        lines.push(Span {start:line.start,end:line.end,depth})
+        last_depth=depth
+    }
+}
+fn structural(s:str,sen:Span,room:u64)->Vec<Span>{
+    let end=sen.end
+    while end>sen.start && space(s,std.text.char_start_before(s,end),end){end=std.text.char_start_before(s,end)}
+    if units(s,sen.start,end)<=room{return [sen]}
+    let lines:Vec<Span>=[]
+    let at=sen.start
+    let depth=0u64
+    for a in asides(s,sen){
+        add_prose(s,Span{start:at,end:a.start},mut lines,mut depth)
+        lines.push(Span{start:a.start,end:a.end,depth:if lines.is_empty(){0u64}else{if depth<3u64{depth+1u64}else{3u64}}})
+        at=a.end
+    }
+    add_prose(s,Span{start:at,end:sen.end},mut lines,mut depth)
+    if lines.is_empty(){return [sen]}
+    for i in 0u64..lines.len(){
+        if i==0u64{lines[i].start=sen.start}
+        lines[i].end=if i+1u64<lines.len(){lines[i+1u64].start}else{sen.end}
+    }
+    lines
+}
+
+/// Wire triples: byte start, byte end, indent depth. Two-call length/query ABI.
+/// No line numbers or physical wrapping enter the output.
+@export("reading_shape")
+pub fn reading_shape(bytes:[u8],room:u32,mut out:[u32])->u32 {
+    let s=std.text.from_utf8_lossy(bytes)
+    let n=0u64
+    for sen in sentences(s) {
+        for line in structural(s,sen,room.to_u64()) {
+            if n+2u64<out.len(){out[n]=line.start.to_u32();out[n+1u64]=line.end.to_u32();out[n+2u64]=line.depth.to_u32()}
+            n+=3u64
+        }
+    }
+    n.to_u32()
+}
+
+/// Independent preferences are bit flags, rather than coupling Bionic to Code.
+@export("reading_toggle")
+pub fn reading_toggle(mask:u32,bit:u32)->u32 { (mask ^ bit) & 3u32 }
+@export("case_move")
+pub fn case_move(chapter:u32,count:u32,delta:i32)->u32{
+    if count==0u32{return 0u32}
+    if delta<0i32{return if chapter==0u32{0u32}else{chapter-1u32}}
+    if delta>0i32{return if chapter+1u32<count{chapter+1u32}else{count-1u32}}
+    if chapter<count{chapter}else{count-1u32}
+}
+
+fn alpha(c:std.text.Char)->bool{std.text.is_alphabetic(c)}
+fn digit(c:std.text.Char)->bool{c>=48&&c<=57}
+fn mark(c:std.text.Char)->bool{(c>=768&&c<=879)||(c>=6832&&c<=6911)||(c>=7616&&c<=7679)}
+fn word_char(c:std.text.Char)->bool{std.text.is_alphanumeric(c)||mark(c)||c==39||c==8217||c==95||c==47||c==45}
+fn prefix_symbol(c:std.text.Char)->bool{c==36||c==47||c==64||c==35||c==92}
+fn atom(c:std.text.Char)->bool{c==57344||c==57345}
+fn bionic_alpha(c:std.text.Char)->bool{
+    alpha(c)&&((c>=65&&c<=122)||(c>=192&&c<=591)||(c>=880&&c<=1327)||(c>=7680&&c<=8191)||(c>=11360&&c<=11391)||(c>=42560&&c<=42655)||(c>=42784&&c<=43007)||(c>=43824&&c<=43887))
+}
+fn bionic_prefix(c:std.text.Char)->bool{std.text.is_alphanumeric(c)||prefix_symbol(c)||c==95||c==46||c==58}
+fn bionic_suffix(c:std.text.Char)->bool{std.text.is_alphanumeric(c)||c==47||c==92||c==95||c==64}
+
+// Key-word highlighting excludes common
+// function words; this is independent of Code mode's syntax keyword class.
+const BIONIC_FILLER: str = " a an the this these those it its he she they them his her their we us our you your i me my is are was were be been being am do does did has have had will would can could should may might must there here at over under between through per via just only very more most some any each such up out off down "
+const BIONIC_SOFT: str = " that to of in on for with about from into by as than like "
+fn bionic_filler(s:str,a:u64,b:u64)->bool {
+    let w=bare(s,a,b)
+    word_set(BIONIC_FILLER,w)||word_set(BIONIC_SOFT,w)||word_set(SUB,w)||word_set(COORD,w)
+}
+/// The bionic word-start spans are independent from any code-syntax grouping.
+@export("reading_bionic")
+pub fn reading_bionic(bytes:[u8],mut out:[u32])->u32{
+    let s=std.text.from_utf8_lossy(bytes)
+    let at=0u64
+    let n=0u64
+    while at<s.len(){
+        let d=std.text.decode_char_bounded(s,at,s.len())
+        if !bionic_alpha(d.c){at+=d.len;continue}
+        let a=at
+        let b=at+d.len
+        if at>0u64 && bionic_prefix(std.text.decode_char_bounded(s,std.text.char_start_before(s,at),at).c){at=b;continue}
+        while b<s.len(){
+            let c=std.text.decode_char_bounded(s,b,s.len())
+            if !(bionic_alpha(c.c)||mark(c.c)||digit(c.c)||c.c==39||c.c==8217){break}
+            b+=c.len
+        }
+        let blocked=false
+        if b<s.len(){
+            let c=std.text.decode_char_bounded(s,b,s.len())
+            blocked=bionic_suffix(c.c)
+            if (c.c==46||c.c==58)&&b+c.len<s.len(){
+                let d=std.text.decode_char_bounded(s,b+c.len,s.len())
+                if (c.c==46&&alpha(d.c))||(c.c==58&&d.c==47){blocked=true}
+            }
+        }
+        at=b
+        if blocked||bionic_filler(s,a,b){continue}
+        let length=units(s,a,b)
+        let count=if length<=3u64{1u64}else{(length+1u64)/2u64}
+        let end=a
+        let u=0u64
+        while end<b&&u<count{
+            let c=std.text.decode_char_bounded(s,end,b)
+            u+=if c.c>65535{2u64}else{1u64}
+            end+=c.len
+        }
+        if n+2u64<out.len(){out[n]=a.to_u32();out[n+1u64]=end.to_u32();out[n+2u64]=1u32}
+        n+=3u64
+    }
+    n.to_u32()
+}
+
+fn is_acronym(s:str,a:u64,b:u64)->bool{
+    let end=b
+    // Strip possessive 's or ’s when testing the acronym rule.
+    if end>a+1u64&&s.byte(end-1u64)==115u8{
+        let p=std.text.char_start_before(s,end-1u64)
+        let c=std.text.decode_char_bounded(s,p,end).c
+        if c==39||c==8217{end=p}
+    }
+    if units(s,a,end)<2u64{return false}
+    let i=a
+    while i<end{
+        let c=std.text.decode_char_bounded(s,i,end)
+        if !upper(c.c){return false}
+        i+=c.len
+    }
+    true
+}
+fn named(s:str,a:u64,b:u64,first:bool)->bool{
+    if is_acronym(s,a,b){return true}
+    if first||a>=b{return false}
+    let x=std.text.decode_char_bounded(s,a,b)
+    if a+x.len>=b{return false}
+    upper(x.c)&&lower(std.text.decode_char_bounded(s,a+x.len,b).c)
+}
+fn number_end(s:str,a:u64,b:u64)->u64{
+    let i=a
+    let c=std.text.decode_char_bounded(s,i,b)
+    if c.c==36||c.c==8364||c.c==163{i+=c.len}
+    if i>=b||!digit(std.text.decode_char_bounded(s,i,b).c){return a}
+    while i<b&&digit(std.text.decode_char_bounded(s,i,b).c){i=next(s,i,b)}
+    while i<b{
+        let d=std.text.decode_char_bounded(s,i,b)
+        if !(d.c==46||d.c==44||d.c==58)||i+d.len>=b||!digit(std.text.decode_char_bounded(s,i+d.len,b).c){break}
+        i+=d.len
+        while i<b&&digit(std.text.decode_char_bounded(s,i,b).c){i=next(s,i,b)}
+    }
+    for suffix in ["ms","bn","st","nd","rd","th","%","k","K","m","M","b","B","x","s"]{
+        if i+suffix.len()<=b&&s[i..b].starts_with(suffix){
+            let e=i+suffix.len()
+            if e==b||!std.text.is_alphanumeric(std.text.decode_char_bounded(s,e,b).c){return e}
+        }
+    }
+    if i<b&&std.text.is_alphanumeric(std.text.decode_char_bounded(s,i,b).c){a}else{i}
+}
+fn quote_end(s:str,a:u64,b:u64)->u64{
+    let c=std.text.decode_char_bounded(s,a,b)
+    if c.c!=34&&c.c!=8220{return a}
+    let end=if c.c==34{std.text.Char(34)}else{std.text.Char(8221)}
+    let i=a+c.len
+    let start=i
+    while i<b{
+        let d=std.text.decode_char_bounded(s,i,b)
+        if d.c==end{return if i>start&&units(s,start,i)<=240u64{i+d.len}else{a}}
+        if c.c==34&&d.c==10{return a}
+        i+=d.len
+    }
+    a
+}
+fn add_token(mut out:[u32],mut n:u64,a:u64,b:u64,kind:u32){
+    if kind==0u32{return}
+    if n+2u64<out.len(){out[n]=a.to_u32();out[n+1u64]=b.to_u32();out[n+2u64]=kind}
+    n+=3u64
+}
+
+/// Semantic token IDs: 1 keyword, 2 negation, 3 string, 4 number,
+/// 5 name, 6 aside/comment, 7 punctuation. The bridge only maps IDs to CSS.
+@export("reading_tokens")
+pub fn reading_tokens(bytes:[u8],mut out:[u32])->u32{
+    let s=std.text.from_utf8_lossy(bytes)
+    let n=0u64
+    for sen in sentences(s){
+        let comments=asides(s,sen)
+        let cindex=0u64
+        let first=true
+        let at=sen.start
+        while at<sen.end{
+            let d=std.text.decode_char_bounded(s,at,sen.end)
+            if std.text.is_whitespace(d.c)||atom(d.c){at+=d.len;continue}
+            while cindex<comments.len()&&comments[cindex].end<=at{cindex+=1u64}
+            if cindex<comments.len()&&at>=comments[cindex].start&&at<comments[cindex].end{
+                let comment=comments[cindex]
+                add_token(mut out,mut n,comment.start,comment.end,6u32)
+                at=comment.end;first=false;cindex+=1u64;continue
+            }
+            let a=at
+            let end=sen.end
+            if s[at..end].starts_with("http://")||s[at..end].starts_with("https://"){
+                while at<end{
+                    let c=std.text.decode_char_bounded(s,at,end)
+                    if std.text.is_whitespace(c.c)||c.c==41||c.c==57344{break}
+                    at+=c.len
+                }
+                first=false;continue
+            }
+            let q=quote_end(s,a,end)
+            if q>a{add_token(mut out,mut n,a,q,3u32);at=q;first=false;continue}
+            let e=number_end(s,a,end)
+            if e>a{add_token(mut out,mut n,a,e,4u32);at=e;first=false;continue}
+            let letter=alpha(d.c)
+            if !letter&&prefix_symbol(d.c)&&at+d.len<end{letter=alpha(std.text.decode_char_bounded(s,at+d.len,end).c)}
+            if letter{
+                at+=d.len
+                while at<end&&word_char(std.text.decode_char_bounded(s,at,end).c){at=next(s,at,end)}
+                let plain=bare(s,a,at)
+                let kind=if word_set(NEG,plain){2u32}else{if word_set(SUB,plain)||word_set(COORD,plain)||word_set(ADV,plain){1u32}else{if named(s,a,at,first){5u32}else{0u32}}}
+                add_token(mut out,mut n,a,at,kind)
+                first=false
+                continue
+            }
+            // Punctuation runs; a pure numeric scalar which didn't match the
+            // complete number grammar must not become punctuation.
+            if std.text.is_alphanumeric(d.c){at+=d.len;continue}
+            at+=d.len
+            while at<end{
+                let c=std.text.decode_char_bounded(s,at,end)
+                if std.text.is_whitespace(c.c)||std.text.is_alphanumeric(c.c)||atom(c.c){break}
+                at+=c.len
+            }
+            add_token(mut out,mut n,a,at,7u32)
+        }
+    }
+    n.to_u32()
+}
+
+/// Shared with Rune controls. Browser bridge sends actual per-chapter media counts.
+@export("reading_case_position")
+pub fn reading_case_position(chapter:u32,media:u32,direction:i32,counts:[u32])->u64{
+    navigation.packed(navigation.move_position(navigation.Position{chapter,media},counts,direction))
+}
+
+@export("reading_swipe_delta")
+pub fn reading_swipe_delta(dx:f64,dy:f64)->i32 { navigation.swipe_delta(dx,dy) }

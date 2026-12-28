@@ -1,0 +1,35 @@
+/// The original case reader visits every still/clip, or a single text-only
+/// position, before moving to the next chapter. Both ends wrap.
+namespace navigation
+@derive(Copy)
+pub struct Position {chapter:u32=0,media:u32=0}
+fn count(counts:[u32],chapter:u32)->u32{
+    if chapter.to_u64()>=counts.len(){return 1u32}
+    let n=counts[chapter.to_u64()]
+    if n==0u32{1u32}else{n}
+}
+pub fn move_position(p:Position,counts:[u32],direction:i32)->Position{
+    if counts.is_empty(){return Position{}}
+    let chapter=if p.chapter.to_u64()<counts.len(){p.chapter}else{0u32}
+    let media=if p.media<count(counts,chapter){p.media}else{0u32}
+    if direction<0i32{
+        if media>0u32{return Position{chapter,media:media-1u32}}
+        let previous=if chapter==0u32{counts.len().to_u32()-1u32}else{chapter-1u32}
+        return Position{chapter:previous,media:count(counts,previous)-1u32}
+    }
+    if direction>0i32{
+        if media+1u32<count(counts,chapter){return Position{chapter,media:media+1u32}}
+        return Position{chapter:(chapter+1u32)%counts.len().to_u32(),media:0u32}
+    }
+    Position{chapter,media}
+}
+pub fn packed(p:Position)->u64{(p.chapter.to_u64()<<32u64)|p.media.to_u64()}
+
+/// Shared policy for native case controls and keyboard/touch navigation.
+pub fn image_choices(chapters:u32)->bool { chapters==1u32 }
+pub fn swipe_delta(dx:f64,dy:f64)->i32 {
+    let x=if dx<0.0{-dx}else{dx}
+    let y=if dy<0.0{-dy}else{dy}
+    if x<48.0||x<=y{return 0i32}
+    if dx<0.0{1i32}else{-1i32}
+}

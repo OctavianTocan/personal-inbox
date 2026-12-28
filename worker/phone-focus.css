@@ -1,0 +1,34 @@
+/* Exact muted rainbow and pointerless focus surface shared with the web implementation.
+   Native host theme uses data-theme, with actual application tree depth. */
+.blood-phone-focus-outline{display:none}
+[data-phone-rainbow]{--phone-depth-0:#9a513e;--phone-depth-1:#426f44;--phone-depth-2:#536694;--phone-depth-3:#8a622b;--phone-depth-4:#80557d;--phone-depth-5:#397875;--phone-link-ink:#2b73a2}
+:root[data-theme=dark] [data-phone-rainbow]{--phone-depth-0:#d79a81;--phone-depth-1:#93b489;--phone-depth-2:#9faedf;--phone-depth-3:#d4a467;--phone-depth-4:#c797be;--phone-depth-5:#81b8b4;--phone-link-ink:#80bfe5}
+[data-phone-rainbow] [data-phone-depth="0"]{--phone-depth-ink:var(--phone-depth-0)}
+[data-phone-rainbow] [data-phone-depth="1"]{--phone-depth-ink:var(--phone-depth-1)}
+[data-phone-rainbow] [data-phone-depth="2"]{--phone-depth-ink:var(--phone-depth-2)}
+[data-phone-rainbow] [data-phone-depth="3"]{--phone-depth-ink:var(--phone-depth-3)}
+[data-phone-rainbow] [data-phone-depth="4"]{--phone-depth-ink:var(--phone-depth-4)}
+[data-phone-rainbow] [data-phone-depth="5"]{--phone-depth-ink:var(--phone-depth-5)}
+[data-phone-rainbow] :is(.field-branch,.field-family,.field-peek,.dv-step-tree,.dv-reveal)[data-phone-depth]{--branch-ink:color-mix(in srgb,var(--phone-depth-ink) 70%,var(--paper));--dv-rule:color-mix(in srgb,var(--phone-depth-ink) 70%,var(--paper))}
+[data-phone-rainbow] :is(summary,.field-opener)[data-phone-depth] :is(.field-mark,.work-mark,.dv-rail-icon){color:var(--phone-depth-ink)}
+[data-phone-rainbow] a[data-phone-kind=link] :is(.field-tree-mark,.work-mark,.dv-rail-icon){color:var(--phone-link-ink)}
+.workspace[data-layout=narrow] [data-phone-rainbow] .blood-phone-focus-outline:not([hidden]){display:block;position:absolute;z-index:5;pointer-events:none;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--phone-focus-ink,var(--phone-depth-ink)) 80%,var(--paper));border-radius:4px}
+[data-phone-rainbow] .blood-phone-focus-outline[data-phone-kind=link]{--phone-focus-ink:var(--phone-link-ink)}
+[data-phone-rainbow] .blood-phone-focus-outline[data-phone-pressed]{background:color-mix(in srgb,var(--phone-focus-ink,var(--phone-depth-ink)) 15%,transparent);border-color:var(--phone-focus-ink,var(--phone-depth-ink))}
+.blood-phone-focus-outline[data-phone-idle]:not([data-phone-pressed]){opacity:0}
+/* No misleading compatibility hover or press flash on a scrolling/redirected
+   origin. Actual selected rows receive the confirmed press only. */
+.workspace[data-layout=narrow] [data-phone-focus-active] :is(summary,.field-opener,.field-tree-action,.dv-rail-row,.dv-related,.dv-nav):hover:not(:active):not(:focus-visible):not([data-phone-target-pressed]){background-color:transparent}
+.workspace[data-layout=narrow] [data-phone-focus-active] [data-phone-press-origin]:is(:hover,:active):not(:focus-visible):not([data-phone-target-pressed]){background-color:transparent!important;transition:none!important;-webkit-tap-highlight-color:transparent}
+.workspace[data-layout=narrow] [data-phone-focus-active] a[data-phone-direct-origin]:is(:hover,:active):not(:focus-visible){background-color:transparent!important;transition:none!important}
+.workspace[data-layout=narrow] [data-phone-focus-active] [data-phone-target-pressed]{background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
+.workspace[data-layout=narrow] [data-phone-focus-active] [data-motion-press]:not([data-phone-target-pressed]){background:transparent!important}
+#phone-context-sheet[open]{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:min(100% - 24px,26rem);max-height:calc(100dvh - 100px);overflow:auto;border-radius:20px;padding:12px;background:var(--paper);color:var(--ink)}
+#phone-context-sheet[open]>*{flex:0 0 auto;min-width:0}
+#phone-context-sheet .sheethead{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:start;margin:0}
+#phone-context-heading{font:600 var(--ff-prose)/1.4 var(--font);overflow-wrap:anywhere;align-self:center}
+#phone-context-close{min-width:48px;min-height:48px}
+.phone-context-action{display:block;width:100%;min-height:48px;text-align:start;padding:8px;border-radius:9px;color:var(--ink);font:500 var(--ff-meta)/1.43 var(--font)}
+.phone-context-action:active{background:var(--fill)}
+@media (hover:hover){.phone-context-action:hover{background:var(--fill)}}
+@media (forced-colors:active){[data-phone-rainbow] .blood-phone-focus-outline:not([hidden]){border-color:Highlight;forced-color-adjust:none}[data-phone-rainbow] .blood-phone-focus-outline[data-phone-pressed]{background:Highlight}}

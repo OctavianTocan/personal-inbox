@@ -1,0 +1,420 @@
+/* Folded Field Notes. The tested host tokens are inputs, not a second type scale.
+   Fix the containing geometry, not the reading layouts or their natural indent. */
+:root{--ff: max(1rem,var(--font-text-md-size,1rem));--ff-title:calc(var(--ff)*1.75);--ff-focus:calc(var(--ff)*1.375);--ff-prose:var(--ff);--ff-meta:calc(var(--ff)*.875);--ff-gap:4px;--ff-section:22px;--ff-hit:44px;--ff-rule:color-mix(in srgb,var(--ink) 14%,var(--paper));--ff-leaf:color-mix(in srgb,var(--ink) 3%,var(--paper))}
+.workspace{--hit:var(--ff-hit);max-width:84rem}
+.workspace[data-layout=narrow]{--ff-hit:48px;display:block;padding-inline:max(16px,var(--safe-area-left,0px)) max(16px,var(--safe-area-right,0px));padding-block-start:var(--safe-area-top,0px)}
+.workspace[data-layout=narrow] .layout{height:100%;width:100%;min-height:0}
+.workspace[data-layout=narrow] .pane-scroll{padding:0 0 24px;scroll-padding-block:8px;scrollbar-gutter:auto}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow]{padding-bottom:var(--safe-area-bottom,0px)}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow] .pane-scroll{padding-bottom:max(24px,calc(24px + var(--host-occlusion-bottom,0px) - var(--safe-area-bottom,0px)))}
+.workspace[data-layout=narrow] :is(#list-pane,#inspector-pane){max-height:100%;border:0}
+.workspace[data-layout=narrow] :is(#list-body,#inspector-body){min-width:0}
+.workspace[data-layout=wide] .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px}
+.workspace[data-layout=wide] .pane-scroll{padding:0 4px 24px}
+.workspace[data-layout=wide] .inspector-shell{padding-inline-start:24px}
+.workspace .toolbar{padding-inline:0;padding-block:4px 8px;position:static;border-bottom:1px solid var(--ff-rule);border-radius:0}
+.workspace[data-layout=narrow] .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'dock search' 'read read';row-gap:0;align-items:center;margin-bottom:12px}
+.workspace[data-layout=narrow] .toolbar #dock{grid-area:dock;display:flex;align-items:baseline;justify-content:start;flex-wrap:wrap;column-gap:12px;row-gap:0}
+.workspace[data-layout=narrow] .toolbar #reading-controls{grid-area:read;justify-self:start}
+.workspace[data-layout=narrow] .toolbar #search-action{grid-area:search}
+.workspace .toolbar #dock h1,.workspace .initial-state h1{font:650 var(--ff-title)/1.286 var(--font);letter-spacing:-.043em}
+.workspace .toolbar #dock .refresh-check{font:400 var(--ff-meta)/1.4286 var(--font);min-height:var(--ff-hit);padding:0 4px;white-space:normal;letter-spacing:normal}
+.workspace .toolbar #dock time{white-space:normal}
+.workspace .toolbar #reading-controls .blood-case-reading{justify-content:start;gap:6px;margin:0}
+.workspace .toolbar .blood-case-reading button{font:500 var(--ff-meta)/1.4286 var(--font);min-height:var(--ff-hit);min-width:var(--ff-hit);padding-inline:8px}
+.workspace .toolbar .iconbtn,.workspace .back-link{min-height:var(--ff-hit);min-width:var(--ff-hit)}
+.workspace .fresh{margin:8px 0}
+.workspace[data-layout=narrow] :is(.field-shelf,.shelf,.search-section,.inspector-top)>summary,.workspace[data-layout=narrow] :is(.search-section,.inspector-top),#list-pane .shelf>summary,.field-shelf>summary{position:static!important;top:auto;z-index:auto}
+.field-home,.field-overview{color:var(--ink);font:400 var(--ff-prose)/1.6 var(--font);overflow-wrap:anywhere;letter-spacing:normal}
+.field-home :where(ul,li){list-style:none;padding:0;margin:0;min-width:0}
+.field-home h2,.field-section-heading h2,.field-shelf>summary h2,.field-family-label,.field-overline{font:500 var(--ff-meta)/1.4286 var(--font);letter-spacing:0}
+.field-home h3{margin:0}
+.field-section-heading,.field-shelf>summary{display:flex;align-items:center;gap:8px}
+.field-section-heading{margin:0 0 4px}
+.field-section-heading>span,.field-count,.field-quiet,.field-meta,.field-credit,.field-change,.field-fact-kind{font:400 var(--ff-meta)/1.4286 var(--font);letter-spacing:normal;color:var(--soft);text-align:start}
+.field-count,.field-meta time{font-variant-numeric:tabular-nums}
+.field-meta time{white-space:normal}
+.field-count{margin-inline-start:auto}
+.field-attention{margin:0 0 var(--ff-section);padding-block:4px 0}
+.field-attention h2,.field-attention .field-decision-place{color:var(--clay)}
+.field-attention .field-request{margin:4px 0 8px}
+.field-attention .field-quiet{margin:4px 0}
+.field-quiet{max-width:56ch}
+.field-home .group-more{border:none;background:none;border-radius:0;margin:0}
+.field-home .group-more>summary,.field-home .group-more .more-body{padding-inline:0}
+.field-home .group-more>summary,.field-link,.field-local-source,.field-decision-place,.field-handoff-family h3{font:500 var(--ff-meta)/1.4286 var(--font);letter-spacing:0}
+.field-home .group-more>summary,.field-link,.field-headline,.field-local-source,.field-decision-place{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--ff-hit);padding:4px 0;color:var(--petrol);border-radius:6px;text-align:start}
+.field-home :is(.group-more,.field-shelf)>summary{cursor:pointer;list-style:none}
+.field-home :is(.group-more,.field-shelf)>summary>svg,.field-link>svg,.field-headline>svg,.field-arrow>svg{width:16px;height:16px;flex-shrink:0;color:var(--soft)}
+.field-home .group-more>summary>span{min-width:0}
+.field-home .group-more>summary>svg,.field-link>svg,.field-headline>svg{margin-inline-start:auto}
+.field-headline{font:700 var(--ff-prose)/1.5 var(--font);letter-spacing:-.014em;color:var(--ink)}
+.field-handoff-family+.field-handoff-family{border-top:1px solid var(--ff-rule);margin-block-start:8px;padding-block-start:8px}
+.field-handoff-family h3,.field-family-label{color:var(--soft)}
+.field-handoff .field-meta{padding-bottom:8px}
+.field-attention .field-reading{margin-block:4px}
+.field-attention .field-decision-place{width:fit-content}
+.field-home #work-results{display:block}
+.field-home .field-shelf{border:0;border-top:1px solid var(--ff-rule);margin:0 0 var(--ff-section);padding:0;border-radius:0;background:transparent}
+.field-home .field-shelf>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0;min-height:var(--ff-hit);background:transparent;border-radius:6px}
+.field-shelf.working>summary h2{color:var(--petrol)}
+.field-shelf.stalled>summary h2{color:var(--clay)}
+.field-index>.field-group{padding:0 0 12px}
+.field-index>.field-group+.field-group{margin-top:8px}
+.field-record,.field-record>h3,.field-home .field-disclosure{min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.field-home .field-record{position:relative;isolation:isolate;border-radius:24px}
+.field-record :is(.field-opener,.field-open-label){display:grid;grid-template-columns:32px minmax(0,1fr) 18px;gap:8px;align-items:center;min-height:var(--ff-hit);padding:0;min-width:0;text-align:start;font:700 var(--ff-prose)/1.5 var(--font);letter-spacing:-.018em;border:0;background:transparent;cursor:pointer}
+.field-record .field-disclosure>summary{display:block;min-height:var(--ff-hit);margin:0;padding:0;border-radius:8px}
+.field-opener .field-title{font:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
+.field-opener .field-mark,.field-opener .work-mark{display:grid;place-items:center;width:32px;height:32px;align-self:center;background:none;border:0}
+.field-opener .work-mark{position:relative;color:var(--petrol)}
+.field-mark svg{width:19px;height:19px}
+.field-record[data-field-state=stalled] .field-mark .work-mark{color:var(--clay)}
+.field-arrow{display:grid;place-items:center}
+.field-record-facts{display:grid;align-content:start;gap:var(--ff-gap);padding:0 0 2px 0}
+.field-reading,.workspace .detail-view .dv-prose,.brief-prose{display:block;min-width:0;max-inline-size:56ch;width:100%;text-align:start;font:400 var(--ff-prose)/1.6 var(--font);letter-spacing:normal;white-space:normal;overflow-wrap:break-word;text-wrap:wrap}
+.field-record-facts .field-meta{margin:0}
+.field-credit{margin-top:0}
+.field-fact-kind,.field-change{color:var(--clay);font-weight:500}
+.field-family{margin-top:8px;margin-inline-start:12px;padding-inline-start:12px;border-inline-start:1px solid var(--ff-rule)}
+.field-member{padding-bottom:4px}
+.field-family-label{display:block;margin-bottom:4px}
+.field-peek{margin:4px 0 8px;padding:0 8px 4px}
+.field-rail{border-inline-start:2px solid color-mix(in srgb,var(--petrol) 48%,var(--paper));padding-inline-start:12px}
+.field-foot{margin-block:var(--ff-section) 8px;padding-top:4px;border-top:1px solid var(--ff-rule)}
+.field-home .field-foot>.field-link{width:100%}
+.field-overview{padding:12px 0 24px}
+.field-overview>h2,.workspace .detail-view .dv-identity h2,.workspace .detail-view>h2{font:600 var(--ff-focus)/1.273 var(--font);letter-spacing:-.03em}
+.field-overview .field-overline{color:var(--petrol);margin-bottom:4px}
+.field-overview>.field-quiet{margin-block:8px 24px}
+.workspace .detail-view{--dv-body:var(--ff-prose);--dv-meta:var(--ff-meta);--dv-title:var(--ff-focus)}
+.workspace .detail-view .dv-prose{margin:4px 0 12px}
+.workspace .detail-view :is(.dv-chapter,.dv-field,.dv-rule)>:is(h3,h4),.workspace .detail-view .dv-field-label{font:500 var(--ff-meta)/1.4286 var(--font);letter-spacing:0}
+.workspace .detail-view .dv-titleline .expanded-mark{width:42px;height:42px}
+.workspace .detail-view :is(.dv-identity,.dv-evidence,.dv-prose){text-align:start}
+@media (hover:hover){.field-home :is(.field-opener,.field-headline,.field-link,.field-local-source,.field-shelf>summary,.group-more>summary):hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+@media(forced-colors:active){.field-home .field-record:has(details[open]){outline:1px solid CanvasText}.field-home a{color:LinkText}}
+
+.field-home .field-idle-handoffs>summary{display:flex;flex-wrap:wrap;justify-content:start;gap:4px 10px}.field-idle-status{font-weight:400;color:var(--soft)}.field-home .field-idle-handoffs>summary>svg{margin-inline-start:auto}
+
+/* Title is the only activation target. The original, selectable fact stays in normal
+   flow throughout the spring; the short evidence branch unfolds below it. */
+.field-record>h3 .field-opener{width:100%;margin:0;border-radius:8px;cursor:pointer;background:transparent}
+.field-record .field-disclosure>summary[hidden]{display:none!important}
+.field-home .field-record{transition:color 150ms var(--motion-swift)}
+.field-home .field-record::before{content:"";position:absolute;inset:-4px -7px -6px;border:1px solid transparent;border-radius:26px;pointer-events:none;z-index:-1;opacity:0;background:var(--ff-leaf);box-shadow:none;transition:opacity 180ms var(--motion-swift),box-shadow 210ms var(--motion-swift)}
+.field-home .field-record:is([data-field-open],[data-field-selected])::before{opacity:1;border-color:var(--ff-rule);box-shadow:0 6px 14px -9px color-mix(in srgb,var(--ink) 24%,transparent)}
+.field-home .field-record[data-field-open] .work-mark::before,.field-record[data-field-selected] .work-mark::before{opacity:1;transform:scale(1)}
+.field-home .field-opener .field-arrow{transition:transform 270ms var(--motion-rest)}
+.field-home .field-opener[aria-expanded=true] .field-arrow{transform:rotate(90deg)}
+.field-home .field-opener[data-motion-press]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.field-home .field-peek{margin:8px 0 2px;padding:0 0 6px}
+.field-home .field-rail,.field-home .field-family{--branch-ink:color-mix(in srgb,var(--petrol) 34%,var(--paper));border:0;position:relative;padding-inline-start:24px;margin-inline-start:8px}
+.field-rail>:is(a,p),.field-family>:is(.field-member,.group-more){position:relative}
+.field-rail>:is(a,p)::before,.field-family>:is(.field-member,.group-more)::before{position:absolute;content:"";inset-inline-start:-16px;inset-block-start:0;width:10px;height:24px;border-inline-start:1.5px solid var(--branch-ink);border-block-end:1.5px solid var(--branch-ink);border-end-start-radius:9px;pointer-events:none}
+.field-rail>:not(:last-child)::after,.field-family>:is(.field-member,.group-more):not(:last-child)::after{position:absolute;content:"";inset-inline-start:-16px;inset-block:17px 0;border-inline-start:1.5px solid var(--branch-ink);pointer-events:none}
+.field-family>.field-family-label{font:400 var(--ff-meta)/1.4286 var(--font);margin-inline-start:-8px}
+.field-rail>.field-meta{min-height:var(--ff-hit);display:flex;align-items:center}
+.field-home .field-full{border-top:1px solid var(--ff-rule);margin-top:4px;padding-inline:4px}
+@media (prefers-reduced-motion:reduce){.field-home .field-record,.field-home .field-record::before,.field-home .field-opener .field-arrow{transition:none!important}}
+@media(forced-colors:active){.field-home .field-record:is([data-field-open],[data-field-selected])::before{border-color:CanvasText;box-shadow:none}.field-rail,.field-family{--branch-ink:CanvasText!important}}
+
+.field-focus .dv-heading{margin:8px 0 16px}.field-focus .field-overline{margin-bottom:8px;color:var(--petrol)}
+.field-focus .dv-titleline{align-items:center;margin-bottom:8px}.field-focus .field-meta{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.field-focus .dv-caption{font:400 var(--ff-meta)/1.4286 var(--font);letter-spacing:normal}
+.field-focus .dv-chapter{margin:20px 0;padding:0;border:0}
+.field-focus .dv-chapter>h3{margin:0 0 4px;color:var(--soft)}
+.field-focus>.dv-nav{margin-top:20px;border-top:1px solid var(--ff-rule);min-height:var(--ff-hit)}
+.field-focus [data-scope-heading]:focus{outline:none}.field-focus [data-scope-heading]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+.field-home .field-idle-handoffs>summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:8px}
+.field-idle-copy{display:block;min-width:0}.field-idle-copy .field-idle-status{margin-inline-end:4px}
+.field-home .field-idle-handoffs>summary>svg{grid-column:2;align-self:center}
+.field-shelf>summary h2,.field-attention h2{position:relative;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.field-shelf>summary h2::before,.field-attention h2::before{content:"";width:3px;height:12px;border-radius:3px;flex:none;background:currentColor}
+.field-shelf.working>summary h2{color:var(--petrol)}.field-attention h2,.field-shelf.stalled>summary h2{color:var(--clay)}
+.field-state-label{font-weight:500;color:var(--ink)}.field-record[data-field-state=running] .field-state-label{color:var(--petrol)}.field-record[data-field-state=stalled] .field-state-label{color:var(--clay)}
+.field-record-facts>.field-meta{margin-top:-2px}.field-record-facts>.field-credit{margin-top:0}
+
+:is(#list-body,#inspector-body):focus{outline:none}.skip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Reader buttons keep their press fill; its narrow selected rule survives pointer hover. */
+.workspace .blood-case-reading button[aria-pressed=true]{box-shadow:inset 0 -2px 0 currentColor}
+@media (forced-colors:active){.workspace .blood-case-reading button[aria-pressed=true]{outline:1px solid Highlight;outline-offset:1px}}
+
+/* Edge-qualified host data reserve the actual band; a non-reported mobile
+   composer uses one scroll tail and the same focus clearance, not two gaps. */
+.workspace{padding-block-start:max(var(--safe-area-top,0px),var(--host-occlusion-top,0px));padding-inline:max(12px,var(--safe-area-left,0px),var(--host-occlusion-left,0px)) max(12px,var(--safe-area-right,0px),var(--host-occlusion-right,0px))}
+.workspace[data-layout=narrow]{padding-block-start:max(var(--safe-area-top,0px),var(--host-occlusion-top,0px));padding-inline:max(16px,var(--safe-area-left,0px),var(--host-occlusion-left,0px)) max(16px,var(--safe-area-right,0px),var(--host-occlusion-right,0px))}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow] .pane-scroll{scroll-padding-bottom:max(8px,calc(8px + var(--host-occlusion-bottom,0px) - var(--safe-area-bottom,0px)))}
+
+/* The scroller, not the frame outside it, owns the 16px readable gutter.
+   Room for open contours and focus paint is real; the line box stays the same. */
+.workspace[data-layout=narrow]{padding-inline:max(0px,calc(max(var(--safe-area-left,0px),var(--host-occlusion-left,0px)) - 16px)) max(0px,calc(max(var(--safe-area-right,0px),var(--host-occlusion-right,0px)) - 16px))}
+.workspace[data-layout=narrow] .pane-scroll{padding-inline:16px}
+.workspace[data-layout=wide] .pane-scroll{padding-inline:8px}
+.field-record-facts>.field-meta{margin-top:2px}
+.field-record .field-opener:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.field-filtered .field-shelf:last-child{margin-bottom:0}
+.field-filtered .change-notice{margin:8px 0}
+.workspace[data-layout=narrow] :is(.dv-rail-row,.dv-related,.dv-nav,.dv-more,.dv-primary,.dv-capacity-link,.dv-step-context-link,.dv-worker-parent-link,.detail-view .source-link,.mark-latest-viewed,.change-destination,.filter-trigger){min-height:var(--ff-hit)}
+.workspace[data-layout=narrow] .detail-view :is(a.source-link,a.dv-related,a.dv-nav){align-content:center}
+#source-sheet[open]{display:flex;flex-direction:column;align-items:stretch;gap:6px;max-width:min(100% - 16px,31rem);overflow:auto}
+/* Keep each row at its own natural block height. The capped dialog, not the
+   text inside it, scrolls when the host uses enlarged type or a short viewport. */
+#source-sheet[open]>*{flex:0 0 auto;min-inline-size:0}
+#source-sheet #close-source{align-self:start}
+#source-sheet .sheethead{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:center;margin:0}
+#source-sheet-title{margin:0;font:600 max(1.125rem,calc(var(--ff)*1.125))/1.34 var(--font);overflow-wrap:anywhere}
+#source-sheet #source-name{margin:0;display:block;font:500 var(--ff-prose)/1.5 var(--font);overflow-wrap:anywhere}
+#source-sheet .source-address-label{font:400 var(--ff-meta)/1.43 var(--font);color:var(--soft);margin-top:4px}
+#source-sheet #source-url{width:100%;margin:0;min-width:0;min-block-size:var(--ff-hit)}
+#source-sheet .source-actions{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+#source-sheet :is(#close-source,.source-actions button){min-width:var(--ff-hit);min-height:var(--ff-hit)}
+:root[data-host-touch=true] #source-sheet,:root[data-host-platform=mobile] #source-sheet{--ff-hit:48px}
+@media (forced-colors:active){
+ .workspace .blood-case-reading button[aria-pressed=true]{position:relative;outline:none}
+ .workspace .blood-case-reading button[aria-pressed=true]::after{content:"";position:absolute;bottom:2px;inset-inline:6px;border-bottom:2px solid HighlightText}
+ .workspace .blood-case-reading button:focus-visible,.workspace .blood-case-reading button[aria-pressed=true]:focus-visible{outline:3px solid CanvasText;outline-offset:1px}
+}
+
+.workspace[data-layout=narrow][data-back-track]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.workspace[data-layout=narrow][data-back-track]>.layout{grid-row:2;min-height:0}
+#route-rail{min-width:0;padding:2px 16px;align-items:center;border-bottom:1px solid var(--ff-rule)}
+#route-rail:not([hidden]){display:flex}
+#route-rail #dock{flex:1;min-width:0;display:block;padding:0}
+#route-rail .back-link{min-height:var(--ff-hit);width:fit-content;max-width:100%;margin:0}
+.workspace[data-layout=narrow][data-back-track] .toolbar{grid-template-areas:'read search';min-height:var(--ff-hit);align-items:center}
+
+/* Keep authored paragraphs and clipboard line breaks in plain and Bionic views. The Code view owns its structural wrapping. */
+.workspace [data-blood-prose][data-verbatim-lines]:not(:has(.blood-code-prose)){white-space:pre-wrap}
+
+/* Compact Field Notes, Dec 28 Android feedback. Mobile chrome gets three
+   disjoint rows: contextual Back if appropriate, the sole scroll viewport,
+   and a measured Strata-style destination dock. Even unknown mobile
+   composer geometry is reserved once, not as a second scroll tail. */
+.workspace[data-layout=narrow],.workspace[data-layout=narrow][data-back-track]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-block-end:max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px))}
+.workspace[data-layout=narrow]>.layout,.workspace[data-layout=narrow][data-back-track]>.layout{grid-row:2;height:100%;min-height:0}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow]{padding-block-end:max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px))}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow] .pane-scroll,.workspace[data-layout=narrow] .pane-scroll{padding-block-end:16px;scroll-padding-bottom:8px;min-height:0}
+.workspace[data-layout=narrow] #route-rail{grid-row:1}
+/* No sticky overlay. The dock has a separate, bounded row, never a layer over a record. */
+#inbox-bottom-dock{grid-row:3;display:flex;justify-content:center;align-items:center;padding:4px 12px 8px;min-width:0;min-height:0;z-index:1}
+.inbox-dock-shell{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;width:min(100%,calc(11rem + 104px));min-height:60px;padding:6px;gap:0;isolation:isolate;border-radius:32px;background:color-mix(in srgb,var(--paper) 91%,var(--ink));backdrop-filter:blur(16px);box-shadow:0 6px 18px -5px color-mix(in srgb,var(--ink) 24%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,var(--paper));transition:background .16s var(--motion-swift)}
+.inbox-dock-shell[data-active=home]{grid-template-columns:minmax(0,1fr) 48px 48px}
+.inbox-dock-shell[data-active=find]{grid-template-columns:48px minmax(0,1fr) 48px}
+.inbox-dock-shell[data-active=changes]{grid-template-columns:48px 48px minmax(0,1fr)}
+.inbox-dock-mark{position:absolute;top:6px;left:0;min-height:48px;opacity:0;background:color-mix(in srgb,var(--petrol) 15%,var(--paper));border-radius:26px;pointer-events:none;z-index:-1;transition:opacity .16s var(--motion-swift),transform .27s var(--motion-rest),width .27s var(--motion-rest),height .15s var(--motion-rest)}
+.inbox-dock-mark[data-ready]{opacity:1}
+.inbox-dock-shell>a{display:flex;justify-content:center;align-items:center;gap:7px;min-width:48px;min-height:48px;padding:5px 8px;border-radius:26px;color:var(--ink);font:500 var(--ff-meta)/1.4286 var(--font);text-align:center;transition:color .15s var(--motion-swift),background .15s var(--motion-swift)}
+.inbox-dock-shell>a[aria-current]{color:var(--petrol)}
+.inbox-dock-shell>a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.inbox-dock-shell>a:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.inbox-dock-glyph{display:grid;flex:0 0 auto;place-items:center;position:relative;width:22px;height:22px}
+.inbox-dock-glyph>span{display:grid;place-items:center;position:absolute;inset:0;transition:opacity .14s var(--motion-swift);pointer-events:none}
+.inbox-dock-glyph svg{width:21px;height:21px}.inbox-dock-glyph .dock-full,.inbox-dock-glyph .dock-top{opacity:0}.inbox-dock-glyph .dock-top svg{transform:rotate(90deg)}
+.inbox-dock-shell>a[aria-current] .dock-line,.inbox-dock-shell>a[data-dock-top] .dock-full{opacity:0}.inbox-dock-shell>a[aria-current]:not([data-dock-top]) .dock-full,.inbox-dock-shell>a[data-dock-top] .dock-top{opacity:1}
+.dock-word{display:none;min-width:0;overflow-wrap:normal;word-break:normal;white-space:normal}.inbox-dock-shell>a[aria-current] .dock-word{display:block}
+@media (hover:hover){.inbox-dock-shell>a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+@media (prefers-reduced-motion:reduce){.inbox-dock-shell,.inbox-dock-mark,.inbox-dock-glyph>span,.inbox-dock-shell>a{transition:none!important}}
+@media (forced-colors:active){.inbox-dock-shell{background:Canvas;border:1px solid CanvasText;box-shadow:none}.inbox-dock-mark{background:Highlight;forced-color-adjust:none}.inbox-dock-shell>a[aria-current]{color:HighlightText;forced-color-adjust:none}.inbox-dock-shell>a:focus-visible{outline:3px solid CanvasText;outline-offset:-2px}}
+/* An in-flow mobile heading with a single quiet time label; the new dock
+   supplies Home/Search/Changes, so remove only the redundant Home search link. */
+.workspace[data-layout=narrow] .toolbar{margin-bottom:8px;row-gap:0;padding:2px 0 4px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'dock search' 'read read'}
+.workspace[data-layout=narrow][data-bottom-dock] .toolbar:has(#dock h1:not(.visually-hidden)){grid-template-areas:'dock dock' 'read read'}
+.workspace[data-layout=narrow][data-bottom-dock] .toolbar:has(#dock h1:not(.visually-hidden)) #search-action{display:none}
+.workspace[data-layout=narrow] .toolbar #dock{align-items:center;column-gap:8px}
+.workspace[data-layout=narrow] .toolbar #dock h1:not(.visually-hidden){font:600 calc(var(--ff)*1.375)/1.273 var(--font);letter-spacing:-.03em}
+.workspace[data-layout=narrow] .toolbar #dock .refresh-check{min-height:48px;padding:0 4px 0 0;align-items:center;justify-content:start;line-height:1.43}
+.workspace[data-layout=narrow] .toolbar #dock .refresh-check time{white-space:nowrap}
+.workspace[data-layout=narrow] .toolbar #reading-controls .blood-case-reading{gap:4px}
+.workspace[data-layout=narrow][data-back-track] .toolbar{grid-template-areas:'read search'}
+/* Fold labels, counts and chevron belong to one baseline. No separate distant
+   record breakdown or right-aligned two-line clock. */
+.field-home .field-shelf>summary,.field-section-heading{gap:8px;align-items:baseline}
+.field-home .field-shelf>summary{align-items:center}
+.field-shelf>summary h2,.field-attention h2{font:600 var(--ff-prose)/1.5 var(--font);letter-spacing:-.01em}
+.field-count{margin-inline-start:0;flex:0 1 auto;min-width:0;color:var(--soft);font-variant-numeric:tabular-nums}
+.field-shelf>summary>svg{margin-inline-start:auto;flex:none}
+.field-home .field-shelf{margin-block-end:14px}
+.field-attention{margin-block-end:14px}
+.field-index>.field-group{padding-block-end:8px}
+.field-index>.field-group+.field-group{margin-top:0;border-top:1px solid var(--ff-rule);padding-top:6px}
+.field-record :is(.field-opener,.field-open-label){font:600 var(--ff-prose)/1.5 var(--font);letter-spacing:-.013em;gap:7px}
+.field-record-facts{gap:3px;padding-inline-start:39px;padding-block-end:2px}
+.field-record-facts>.field-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;margin-top:1px}
+.field-record-facts>.field-meta .field-meta-dot{color:var(--soft)}
+.field-timed{display:inline;white-space:normal;min-inline-size:0}
+.field-timed>time{font-variant-numeric:tabular-nums;white-space:normal}
+.field-record-facts .field-reading,.field-attention .field-reading{font:400 var(--ff-prose)/1.5 var(--font);text-align:start;margin:0;overflow-wrap:anywhere;white-space:normal}
+.field-record-facts .field-credit{margin-top:0;color:var(--soft)}
+.field-record-facts .field-fact-kind{font-weight:500;line-height:1.43}
+/* Closed facts are short evidence snippets, not a fully opened code-reading
+   document. Use the same exact token and Bionic rules, but natural wrapping
+   in these list facts and no indent or algorithmic line splits. */
+[data-compact-reading] .blood-reading-line{padding-inline-start:0;display:inline;overflow-wrap:anywhere}
+[data-compact-reading] .blood-code-prose{display:inline;white-space:inherit}
+.field-family{margin-top:5px}
+.field-home .field-record[data-field-open] .work-mark::before{opacity:1}
+/* At large text scaling, give the prose the whole readable width instead of
+   stealing a column for a mark it does not need, and keep clock pieces inline. */
+@container inbox (max-width:17em){.field-record-facts{padding-inline-start:0}.field-shelf>summary{gap:6px}.workspace[data-layout=narrow] .toolbar #dock .refresh-check time{white-space:normal}.inbox-dock-shell>a{padding-inline:6px;gap:5px}.field-meta-dot{display:none}}
+
+/* The real Android screenshot shows its composer outside the app's sheet.
+   When the host has not supplied composer rectangles, the frame is the only
+   measurable space; don't subtract an invented 88px empty band from it.
+   The dock still reserves an in-flow row. Preserve end clearance as a scroll
+   tail when geometry is unknown, and retain the original in-flow Search as
+   a recovery route on supported mobile hosts that omit overlay rectangles. */
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow]{padding-block-end:var(--safe-area-bottom,0px)}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow] .pane-scroll{padding-block-end:max(16px,calc(var(--host-occlusion-bottom,0px) - var(--safe-area-bottom,0px)));scroll-padding-bottom:max(8px,calc(var(--host-occlusion-bottom,0px) - var(--safe-area-bottom,0px)))}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow][data-bottom-dock] .toolbar:has(#dock h1:not(.visually-hidden)){grid-template-areas:'dock search' 'read read'}
+:root[data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow][data-bottom-dock] .toolbar:has(#dock h1:not(.visually-hidden)) #search-action{display:block}
+/* One concise, clickable handoff group when there is no actual decision. */
+.field-home .field-attention-idle{margin-block:0 10px;padding-block:0}
+.field-home .field-attention-idle .field-idle-copy{display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap;margin:0}
+.field-home .field-attention-idle .field-idle-copy h2{flex:none}
+.field-home .field-attention-idle .field-handoff-total{font:400 var(--ff-meta)/1.43 var(--font);color:var(--petrol)}
+.field-home .field-attention-idle .field-idle-handoffs>summary{min-height:48px;align-items:center;padding:0}
+/* Strata's adjacent title/time identity is one compact tap target; only the
+   exact fact/prose remains selectable and independently readable below it. */
+.field-record .field-opener{align-items:center;min-height:var(--ff-hit);padding-block:3px}
+.field-identity{display:grid;min-width:0;gap:0;align-content:center}
+.field-identity .field-title{display:block;min-width:0}
+.field-identity-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font:400 var(--ff-meta)/1.4286 var(--font);color:var(--soft);text-align:start;margin:0}
+.field-identity-meta .field-state-label{font-weight:500;min-width:0}
+.field-identity-meta .field-timed{min-width:0;white-space:normal}
+.field-identity-meta .field-timed>time{white-space:nowrap}
+.field-record-facts{padding-block:2px 2px}
+.field-record-facts .field-reading{margin:0}
+.field-record .field-opener:focus-visible{outline-offset:-2px}
+.field-record .field-timed>time{max-width:100%;overflow-wrap:normal}
+.workspace .toolbar #dock .refresh-check .checked-time-text{display:inline;white-space:normal;min-width:0;text-align:start}
+.workspace .toolbar #dock .refresh-check .checked-time-text time{white-space:nowrap}
+@container inbox (max-width:17em){.field-record .field-identity-meta .field-timed>time{white-space:normal}.workspace[data-layout=narrow] .toolbar #dock .refresh-check{flex:1 1 11rem}.workspace[data-layout=narrow] .toolbar #dock .refresh-check .checked-time-text time{white-space:nowrap}}
+/* The mark and disclosure arrow align optically with the first title line,
+   including a multi-line name at enlarged type (not the center of all metadata). */
+.field-record .field-opener .field-mark{align-self:start;margin-block-start:1px}
+.field-record .field-opener .field-arrow{align-self:start;min-height:24px}
+
+/* v30: observed native Android handle lives over the last part of the panel.
+   The safe interaction band is measured in CSS pixels from the owner's actual
+   878px-wide screenshot (~390dp); reserve 64px even if the mobile host omits the
+   handle rectangle. Never add a second scroll tail. A reported larger band wins. */
+:root[data-host-platform=mobile] .workspace[data-layout=narrow]{padding-block-end:max(64px,var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px))}
+:root[data-host-platform=mobile][data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow]{padding-block-end:max(64px,var(--safe-area-bottom,0px))}
+:root[data-host-platform=mobile][data-host-occlusion=mobile-fallback] .workspace[data-layout=narrow] .pane-scroll{padding-block-end:16px;scroll-padding-bottom:8px}
+#inbox-bottom-dock{padding:4px 10px 6px;pointer-events:none}
+.inbox-dock-shell{display:flex;justify-content:center;align-items:center;width:max-content;max-width:100%;min-height:60px;border-radius:30px;padding:6px;pointer-events:auto;touch-action:manipulation;gap:0;box-shadow:0 6px 18px -5px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,var(--paper));transition:none}
+.inbox-dock-shell>a{display:flex;flex:0 0 auto;min-width:48px;min-height:48px;justify-content:center;gap:0;padding:5px 13px;font:500 var(--ff-meta)/1.4286 var(--font);touch-action:manipulation;white-space:nowrap;position:relative;z-index:1}
+.inbox-dock-shell .dock-word,.inbox-dock-shell>a[aria-current] .dock-word{display:block;width:max-content;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s var(--motion-rest),opacity .16s var(--motion-swift),margin .25s var(--motion-rest);margin-inline-start:0}
+.inbox-dock-shell[data-named]>a[aria-current] .dock-word{max-width:min(36vw,9rem);opacity:1;margin-inline-start:7px}
+.inbox-dock-shell[data-named]>a[aria-current]{padding-inline:13px}
+.inbox-dock-mark{z-index:0}
+.inbox-dock-shell>a:not([aria-current]) .dock-word{max-width:0;opacity:0}
+@media (prefers-reduced-motion:reduce){.inbox-dock-shell .dock-word{transition:none!important}}
+/* A native app owns its outer title. Home shows just real freshness; list
+   search and Changes name themselves without saying Inbox twice. The single
+   contextual Back rail includes the actual Refresh control. */
+.workspace .toolbar,.workspace[data-layout=narrow] .toolbar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'dock search';gap:0 8px;padding:0 0 3px;min-height:48px;margin-bottom:4px;position:static;border-bottom:1px solid var(--ff-rule)}
+.workspace[data-layout=narrow] .toolbar #dock{grid-area:dock;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.workspace .toolbar #search-action{grid-area:search;display:flex!important;align-items:center}
+.workspace[data-layout=narrow] .toolbar #dock h1:not(.visually-hidden){font:600 calc(var(--ff)*1.25)/1.3 var(--font-display,var(--font));letter-spacing:-.025em}
+.workspace[data-layout=narrow] .toolbar .compact-list-back{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0}
+.workspace[data-layout=narrow] .toolbar .refresh-check{font:400 var(--ff-meta)/1.4286 var(--font);padding:0 0;min-height:48px;gap:5px}
+.workspace[data-layout=narrow][data-back-track] .toolbar{display:none!important}
+#route-rail:not([hidden]){display:flex;align-items:center;gap:8px;min-height:52px;padding:2px 16px;z-index:auto;background:none}
+#route-rail #search-action{display:flex;align-items:center;flex:none;min-width:48px}
+#route-rail #dock .back-link{width:fit-content;max-width:100%}
+/* Use the website's real variable font files/weights and reader colors,
+   relative sizing and the original 50ch reading measure. Host colors remain. */
+:root{--font:"DM Sans Variable",var(--font-sans,system-ui),system-ui,sans-serif;--font-display:"Manrope Variable","DM Sans Variable",system-ui,sans-serif;font-family:var(--font);font-feature-settings:"ss01","zero"}
+.workspace .toolbar #dock h1,.workspace .initial-state h1,.field-focus .dv-identity h2,.field-overview>h2{font-family:var(--font-display);font-weight:650}
+.field-reading,.workspace .detail-view .dv-prose,.brief-prose,.field-record-facts .field-reading,.field-attention .field-reading{font-family:var(--font);font-size:var(--ff-prose);font-weight:400;line-height:1.6;max-inline-size:50ch}
+/* The title/metadata identity is a real row action; one compact changed cue
+   replaces two duplicate status paragraphs. Expanded evidence and related
+   leaves share the same parent indentation. */
+.field-index>.field-group{padding-block:3px 6px}
+.field-index>.field-group+.field-group{border-top:0;margin-top:3px;padding-top:3px}
+.field-home .field-record{border-radius:16px}
+.field-home .field-record::before{border-radius:16px;inset:-1px -5px -4px}
+.field-record .field-opener{border-radius:12px;padding:3px 0;column-gap:7px;min-height:48px;align-items:start}
+.field-record .field-title{font:600 var(--ff-prose)/1.4 var(--font);letter-spacing:-.012em}
+.field-record .field-identity-meta{font:400 var(--ff-meta)/1.4286 var(--font);gap:0 7px}
+.field-record .field-state-label{font-weight:500}
+.field-change-cue{font:500 var(--ff-meta)/1.43 var(--font);color:var(--clay)}
+.field-record-facts{padding-inline-start:39px;padding-block:2px 1px;gap:1px}
+.field-record:not([data-field-open]):not([data-field-selected]) .field-excerpt{max-block-size:calc(3 * 1.6em);overflow:hidden}
+.field-record:not([data-field-open]):not([data-field-selected]) .field-excerpt[data-overflow]{mask-image:linear-gradient(to bottom,#000 69%,transparent 100%)}
+.field-record:is([data-field-open],[data-field-selected]) .field-excerpt{max-block-size:none;mask-image:none;overflow:visible}
+.field-record:not([data-field-open]) .field-fact-kind{font-weight:500;font-size:var(--ff-meta)}
+/* Actual Strata 1.5px curved stems: every nested record has a short bend toward
+   its action baseline and only non-final siblings continue their vertical rail. */
+.field-home .field-branch,.field-home .field-family,.field-home .field-peek{--branch-ink:color-mix(in srgb,var(--phone-depth-ink,var(--petrol)) 70%,var(--paper));--branch-indent:20px;position:relative;list-style:none;padding-inline-start:var(--branch-indent);margin-inline-start:16px;border:0;background:none;margin-block:1px 3px;min-width:0}
+.field-home .field-handoff-list.field-branch{margin-inline-start:2px;padding-inline-start:22px;margin-top:2px}
+.field-home .field-handoff-children.field-branch,.field-home .field-branch .field-branch{margin-inline-start:8px;padding-inline-start:20px;margin-block:0}
+.field-home .field-branch>ul,.field-home .field-branch ul{padding:0;margin:0;list-style:none}
+.field-home .field-branch ul.field-branch{padding-inline-start:20px;margin-inline-start:8px}
+.field-home .field-branch-node{position:relative;min-width:0;margin:0;padding:0;list-style:none}
+.field-home .field-branch-node::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--branch-indent));inset-block-start:0;width:calc(var(--branch-indent) - 5px);height:23px;border-inline-start:1.5px solid var(--branch-ink);border-block-end:1.5px solid var(--branch-ink);border-end-start-radius:9px;pointer-events:none}
+.field-home .field-branch-node:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(-1 * var(--branch-indent));inset-block:14px 0;border-inline-start:1.5px solid var(--branch-ink);pointer-events:none}
+.field-home .field-family>.field-family-label{font:400 var(--ff-meta)/1.4286 var(--font);color:var(--soft);margin:0 0 0 0;padding:1px 0 3px}
+.field-home .field-family>.field-family-label::before{content:"";position:absolute;inset-inline-start:0;top:0;width:1.5px;height:24px;background:var(--branch-ink);pointer-events:none}
+.field-home :is(.field-handoff-family,.field-member,.field-handoff){border:0;padding:0;margin:0}
+.field-home .field-handoff-family+.field-handoff-family{border:0;margin:0;padding:0}
+.field-home .field-handoff .field-meta{padding:0}
+.field-home .field-peek-credit{margin:0 0 2px;padding:0;line-height:1.43}
+.field-home .field-tree-action{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;gap:7px;min-height:48px;width:100%;align-items:center;padding:3px 0;border-radius:10px;color:var(--ink);text-decoration:none;font:400 var(--ff-prose)/1.4 var(--font);background:transparent;text-align:start}
+.field-home .field-tree-action .field-tree-mark{display:grid;place-items:center;width:24px;height:28px;color:var(--petrol);align-self:start;padding-top:2px}
+.field-home .field-tree-action .field-tree-mark .work-mark{width:24px;height:28px;background:transparent}
+.field-home .field-tree-action .field-tree-mark svg{width:18px;height:18px}
+.field-tree-identity{display:grid;gap:0;min-width:0;text-align:start}
+.field-tree-name{display:block;font:550 var(--ff-prose)/1.4 var(--font);letter-spacing:-.01em;overflow-wrap:anywhere;color:var(--ink)}
+.field-tree-meta{font:400 var(--ff-meta)/1.4286 var(--font);color:var(--soft);min-width:0;text-align:start;overflow-wrap:anywhere}
+.field-tree-chevron{display:grid;place-items:center;color:var(--soft);align-self:start;min-height:24px}
+.field-tree-chevron svg{width:16px;height:16px}
+.field-home .field-tree-action .field-tree-meta .field-timed{display:inline}
+.field-home .field-tree-action:active,.field-home .field-tree-action[data-phone-target-pressed]{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.field-home .field-tree-action:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.field-home .field-tree-action.field-full{border:0;margin:0;padding:3px 0}
+.field-home .field-tree-action.field-full .field-tree-name{font-weight:600}
+.field-home .field-peek .field-peek-changes .change-notice{margin:2px 0;padding:2px 0;border:0;background:none;box-shadow:none}
+.field-home .field-peek .field-peek-changes .change-notice>div{width:100%;display:block}
+.field-home .field-peek .field-peek-changes .change-notice strong{font:500 var(--ff-meta)/1.43 var(--font);color:var(--soft)}
+.field-home .field-peek .field-peek-changes .change-destination{color:var(--ink);text-decoration:none;min-height:48px}
+.field-home .field-peek .field-peek-changes .change-review-fold>summary{min-height:48px}
+@media(hover:hover){.field-home .field-tree-action:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+@container inbox (max-width:17em){.field-record-facts{padding-inline-start:0}.field-home .field-branch,.field-home .field-family,.field-home .field-peek{--branch-indent:16px;margin-inline-start:8px;padding-inline-start:16px}.field-home .field-branch ul.field-branch{padding-inline-start:16px;margin-inline-start:4px}.field-home .field-tree-action{grid-template-columns:20px minmax(0,1fr) 16px;gap:5px}.field-home .field-tree-action .field-tree-mark{width:20px}}
+/* Detail sources have a proper full-row action treatment with a visible
+   chevron, instead of an underlined desktop-only text fragment. */
+.workspace[data-layout=narrow] .detail-view .dv-source:not(.dv-primary > .dv-source){text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;color:var(--petrol);border-radius:9px;padding:3px 4px;font-weight:550}
+.workspace[data-layout=narrow] .detail-view .dv-source:not(.dv-primary > .dv-source)::after{content:"›";font:400 1.3rem/1 var(--font);flex:none;color:var(--soft)}
+.workspace[data-layout=narrow] .detail-view .dv-source:active{background:var(--fill)}
+.workspace[data-layout=wide] .toolbar #dock{display:flex;align-items:baseline;gap:10px;grid-area:dock;min-width:0;flex-wrap:wrap}
+.workspace[data-layout=wide] .toolbar #dock h1{font:650 calc(var(--ff)*1.375)/1.3 var(--font-display)}
+
+/* Overview first: no technical evidence in a closed item. A project has just
+   its real identity, quiet semantic state and one possible review marker.
+   Evidence/actor/clock are real, but live inside the opened branch. */
+.field-home .field-index>.field-group{padding-block:0;margin-block:0}
+.field-home .field-index>.field-group+.field-group{padding-block:0;margin-block:0}
+.field-home .field-record .field-opener{min-height:48px;align-items:center;padding:2px 0;grid-template-columns:30px minmax(0,1fr) 18px;gap:7px}
+.field-home .field-record .field-opener .field-mark,.field-home .field-record .field-opener .field-arrow{align-self:center;margin:0}
+.field-home .field-record .field-opener .field-title{font:600 var(--ff-prose)/1.32 var(--font);letter-spacing:-.012em}
+.field-home .field-identity-meta{font:500 var(--ff-meta)/1.3 var(--font);gap:2px 8px}
+.field-home .field-state-label{color:var(--soft)}
+.field-home .field-record[data-field-state=running] .field-state-label{color:var(--petrol)}
+.field-home .field-record:is([data-field-state=stalled],[data-field-state=failed],[data-field-state=interrupted]) .field-state-label{color:var(--clay)}
+.field-home .field-record[data-field-open] .field-change-cue{display:none}
+.field-home .field-peek>.field-record-facts{margin:0 0 7px;padding:3px 0 0;gap:3px;max-inline-size:50ch}
+.field-home .field-peek>.field-record-facts .field-excerpt{max-block-size:none;mask-image:none;overflow:visible}
+.field-home .field-peek>.field-record-facts .field-evidence-time,.field-home .field-peek>.field-record-facts .field-peek-credit{margin:0;padding:0}
+.field-home .field-family{margin-block:0 4px}
+.field-home .field-family>.field-family-label{font:400 var(--ff-meta)/1.3 var(--font);padding:0 0 2px}
+.field-home .field-request{margin:0;padding:0}
+.field-home .field-attention{margin-block-end:6px;padding-block:0}
+.field-home .field-shelf{margin-block-end:6px}
+.field-home .field-tree-action{min-height:48px;padding-block:2px}
+.field-home .field-tree-name{font:550 var(--ff-prose)/1.32 var(--font)}
+.field-home .field-tree-meta{font:500 var(--ff-meta)/1.3 var(--font)}
+.field-home .field-request-row .field-tree-meta{color:var(--clay)}

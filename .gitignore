@@ -1,0 +1,11 @@
+node_modules
+dist/
+.verification/
+.openai/hosting.json
+worker/owner.json
+*.tar.gz
+release.json
+.env*
+*.local.json
+*.sqlite
+*.sqlite-*

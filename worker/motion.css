@@ -1,0 +1,72 @@
+/* The Strata vocabulary, restrained for a document. MOVE_FAST applies only
+   to a small shape, never to thousands of pixels of content. */
+:root {
+  --motion-swift: cubic-bezier(.22,1,.36,1);
+  --motion-rest: linear(0 0%,.117 7.1%,.326 14.3%,.523 21.4%,.678 28.6%,.789 35.7%,.865 42.9%,.915 50%,.947 57.1%,.968 64.3%,.98 71.4%,.988 78.6%,.993 85.7%,.996 92.9%,1 100%);
+  --motion-fast: linear(0 0%,.126 7.1%,.388 14.3%,.659 21.4%,.874 28.6%,1.011 35.7%,1.078 42.9%,1.095 50%,1.082 57.1%,1.056 64.3%,1.031 71.4%,1.011 78.6%,.998 85.7%,.992 92.9%,1 100%);
+}
+/* Positioning is constant in both states. Direct child offsets are measured
+   in these layout coordinates, and margin collapse cannot change the target. */
+details[data-disclosure-key] {position:relative;display:flow-root;}
+html[data-inbox-folding],html[data-inbox-folding] .pane-scroll {overflow-anchor:none;}
+details[data-disclosure-key][data-motion] {
+  box-sizing:border-box;
+  overflow:clip;
+  overflow-clip-margin:2px;
+  min-height:0;
+}
+details[data-motion-closing] > :not(summary) {pointer-events:none;}
+/* Stable ink feedback, never a scale or translation on the hit target. The
+   JS holds pointer ink for at least 100ms, independent of actual activation. */
+details[data-disclosure-key] > summary,.task-item,.back-link,.entry-open,.iconbtn,.route-link,.filter-trigger,.state-choice,.text-action,.dv-capacity-link,.dv-related,.inspector-back,[data-motion-pressable] {
+  transition:background-color 250ms var(--motion-swift);
+}
+details[data-disclosure-key] > summary:active,.task-item:active,.back-link:active,.entry-open:active,[data-motion-press] {
+  background-color:color-mix(in srgb,var(--ink) 7%,transparent);
+  transition-duration:80ms;
+}
+details[data-disclosure-key] > summary > svg:last-child,
+details[data-disclosure-key] > summary > .row-chevron {
+  transition:transform 240ms var(--motion-rest);
+}
+details[data-disclosure-key][open]:not([data-motion-closing]) > summary > svg:last-child,
+details[data-disclosure-key][open]:not([data-motion-closing]) > summary > .row-chevron {transform:rotate(90deg);}
+details[data-motion-closing] > summary > svg:last-child,
+details[data-motion-closing] > summary > .row-chevron {transform:rotate(0) !important;}
+.work-entry {
+  transition:background-color 180ms var(--motion-swift),box-shadow 210ms var(--motion-swift);
+}
+/* The mark keeps the same rail and glyph. The authentic project silhouette
+   blooms behind it and remains still; executing work is identified by text,
+   not a spinning decoration. No change to measured row geometry. */
+.work-mark[data-project-shape-key]{position:relative;isolation:isolate;}
+.work-mark[data-project-shape-key]::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--petrol,var(--ink)) 14%,var(--paper));
+  clip-path:var(--project-outline,circle(48%));
+  opacity:0;transform:scale(.72);
+  transition:opacity 180ms var(--motion-swift),transform 270ms var(--motion-rest);
+}
+.work-entry[open]:not([data-motion-closing]) > summary .work-mark[data-project-shape-key]::before,
+.work-mark[data-project-shape-key].expanded-mark::before{opacity:1;transform:scale(1);}
+/* Strata's quick floating-menu entry conveys elevation. Keep the native
+   dialog, content and every hit target at final geometry and full opacity.
+   Animate only the scrim and surface shadow; native close is immediate. */
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open]{animation:inbox-sheet-depth-in 150ms var(--motion-swift) both;}
+  dialog[open]::backdrop{animation:inbox-sheet-scrim-in 150ms var(--motion-swift) both;}
+  @keyframes inbox-sheet-depth-in{from{box-shadow:0 6px 18px -3px #0003;}to{box-shadow:0 18px 48px -12px #0005;}}
+  @keyframes inbox-sheet-scrim-in{from{opacity:0;}to{opacity:1;}}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog,dialog::backdrop,details[data-disclosure-key],details[data-disclosure-key] *,[data-motion-pressable],.work-mark::before{animation:none!important;transition:none!important;}
+  dialog[open]{opacity:1;transform:none;}
+}
+@media(forced-colors:active){.work-mark[data-project-shape-key]::before{background:Canvas;}}
+
+
+/* Strata's radius visibly settles as the object opens; measured disclosure
+   height and title/rail bounds are not altered. Reduced motion is immediate. */
+@media(prefers-reduced-motion:no-preference){
+ .work-entry,.task-record{transition:background-color 180ms var(--motion-swift),box-shadow 210ms var(--motion-swift),border-radius 270ms var(--motion-rest)}
+}

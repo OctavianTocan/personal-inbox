@@ -1,0 +1,33 @@
+/* Shared reading palette, type inheritance, marks and controls.
+   Theme selector adapted to MCP Apps' host contract. The two independent
+   reading controls intentionally remain a recognisable accent. */
+:root { --reader-primary:#a55a43;--reader-accent:#f2e6df;--reader-foreground:#2d2d2b; }
+:root[data-theme="dark"] { --reader-primary:#df9a7a;--reader-accent:#3a2d27;--reader-foreground:#f4f1eb; }
+.blood-case-reading { display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center; }
+.blood-case-reading button { display:inline-flex;align-items:center;gap:.35rem;min-height:44px;min-width:44px;padding:4px 8px;border-radius:4px;font-size:.875rem;line-height:1.4;font-weight:500;white-space:nowrap;cursor:pointer;background:transparent;color:inherit; }
+.blood-case-reading button svg { flex:none;width:15px;height:15px;fill:none;stroke:currentColor; }
+.blood-case-reading button[aria-pressed=true] { color:color-mix(in srgb,var(--reader-primary) 85%,var(--reader-foreground));background:var(--reader-accent); }
+.blood-case-reading button:active { background:var(--reader-accent); }
+@media (hover:hover) { .blood-case-reading button:hover { background:var(--reader-accent); } }
+[data-code-prose],.blood-code-prose,.blood-bionic-only { font:inherit;line-height:inherit;letter-spacing:inherit;text-wrap:inherit;white-space:inherit;color:inherit;max-inline-size:100%; }
+.blood-code-prose { display:block;min-width:0;max-width:100%;--reading-keyword:#8c4934;--reading-negation:#9a3e45;--reading-string:#53683b;--reading-number:#7d5929;--reading-name:#376668;--reading-comment:#6f6a62; }
+:root[data-theme="dark"] .blood-code-prose { --reading-keyword:#e3a58a;--reading-negation:#e4a0a5;--reading-string:#becb9b;--reading-number:#d9bc82;--reading-name:#9bc3c2;--reading-comment:#b8b1a7; }
+.blood-reading-line { display:block;min-width:0;max-inline-size:100%;padding-inline-start:min(calc(var(--reading-depth,0)*2ch),18%);overflow-wrap:break-word; }
+.blood-bionic { font-weight:700; }
+.blood-code-prose [data-code-token=keyword] { color:var(--reading-keyword); }
+.blood-code-prose [data-code-token=negation] { color:var(--reading-negation); }
+.blood-code-prose [data-code-token=string] { color:var(--reading-string); }
+.blood-code-prose [data-code-token=number] { color:var(--reading-number); }
+.blood-code-prose [data-code-token=name] { color:var(--reading-name); }
+.blood-code-prose :is([data-code-token=comment],[data-code-token=punctuation]) { color:var(--reading-comment); }
+.reader-feedback { font-size:.875rem; color:var(--soft); }
+@media(forced-colors:active) { .blood-code-prose [data-code-token] { color:CanvasText; } .blood-case-reading button[aria-pressed=true] { color:HighlightText;background:Highlight;forced-color-adjust:none; } }
+
+/* Keep exact original speech in the accessibility tree, but never paint or select it. */
+.reader-sr { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none;-webkit-user-select:none; }
+
+.blood-bionic-glyph::before{content:"Aa"}
+/* Current reader emphasis and structural line behavior. */
+.blood-bionic{font-weight:var(--blood-bionic-weight,550)}
+[data-blood-prose],.blood-code-prose,.blood-bionic-only{font-family:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
+.blood-reading-line{display:block;min-width:0;padding-inline-start:min(calc(var(--reading-depth,0)*2ch),18%);overflow-wrap:break-word}

@@ -1,0 +1,1 @@
+Nonmusical key-click cues generated from Cuelume cue recipes (MIT, Copyright 2026 Daniel Belyi). The cue recipes include a drier variation. Cues rendered in advance and embedded locally. See phone-focus-CUELUME.txt for the full MIT license.

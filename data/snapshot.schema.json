@@ -1,0 +1,970 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "ARROW_BACK",
+              "BAR_CHART",
+              "BEDTIME",
+              "BOLT",
+              "CALENDAR_MONTH",
+              "CHECK",
+              "CHECKLIST",
+              "CHEVRON_RIGHT",
+              "CLOSE",
+              "CODE",
+              "DATABASE",
+              "DESKTOP_WINDOWS",
+              "DNS",
+              "EXTENSION",
+              "FLAG",
+              "GROUP",
+              "HOME",
+              "HOME_FILLED",
+              "HOURGLASS_EMPTY",
+              "INVENTORY_2",
+              "LANGUAGE",
+              "LAPTOP_MAC",
+              "LAYERS",
+              "LINK",
+              "LOCK",
+              "MEMORY",
+              "MOVIE",
+              "PALETTE",
+              "PARTLY_CLOUDY_DAY",
+              "PERSON",
+              "SCHEDULE",
+              "SEARCH",
+              "STACKS",
+              "STACKS_FILLED",
+              "TERMINAL",
+              "TUNE",
+              "VIEW_AGENDA",
+              "VIEW_AGENDA_FILLED",
+              "WORK",
+              "WARNING"
+            ]
+          },
+          "tint": {
+            "type": "string",
+            "enum": [
+              "peach",
+              "sage",
+              "plum",
+              "amber",
+              "teal",
+              "sky",
+              "rose",
+              "olive",
+              "berry",
+              "stone"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "stalled",
+              "waiting",
+              "done",
+              "planned",
+              "failed",
+              "interrupted",
+              "cancelled"
+            ]
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "Native",
+                    "Thread",
+                    "Codex",
+                    "Dot",
+                    "Unknown"
+                  ],
+                  "description": "Canonical observed platform. Use Thread for a thread source, Native, Codex, Dot, or Unknown if unverified."
+                },
+                "model": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "machine": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "running",
+                    "stalled",
+                    "waiting",
+                    "done",
+                    "planned",
+                    "starting",
+                    "idle",
+                    "cancelled",
+                    "failed",
+                    "interrupted"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "lead",
+                    "child",
+                    "contributor",
+                    "unknown"
+                  ],
+                  "description": "Verified relationship to this project, not inferred from order."
+                },
+                "activity": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "observedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "enum": [
+                        "progress",
+                        "blocked",
+                        "no-observed-execution",
+                        "inaccessible",
+                        "unknown",
+                        "completed"
+                      ]
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 700
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 350
+                    },
+                    "links": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https://",
+                            "maxLength": 2000
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "url"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 6
+                    },
+                    "freshness": {
+                      "type": "string",
+                      "enum": [
+                        "current",
+                        "last-known"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "observedAt",
+                    "evidence",
+                    "detail",
+                    "next",
+                    "links",
+                    "freshness"
+                  ],
+                  "additionalProperties": false
+                },
+                "identity": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "maxLength": 180,
+                  "description": "Actual stable source worker/thread identity, namespaced by platform and environment; null if unverified."
+                },
+                "assignment": {
+                  "type": "string",
+                  "enum": [
+                    "owner",
+                    "reference"
+                  ]
+                },
+                "ownerProjectId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+                }
+              },
+              "required": [
+                "name",
+                "platform",
+                "model",
+                "machine",
+                "state",
+                "role",
+                "activity",
+                "identity",
+                "assignment",
+                "ownerProjectId"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 32
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                "detail": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "done",
+                    "active",
+                    "planned",
+                    "blocked",
+                    "interrupted",
+                    "cancelled",
+                    "not-completed",
+                    "blocked-at-end"
+                  ],
+                  "description": "Active/planned/blocked describe work still to do in the present execution. Historical incomplete steps are interrupted, cancelled, not-completed or blocked-at-end. An ended execution has only historical milestones and no live next actions."
+                },
+                "owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "minItems": 0,
+                  "maxItems": 12
+                },
+                "next": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "maxLength": 450
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://",
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 8
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "state",
+                "owners",
+                "next",
+                "links",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 75
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "project",
+              "thread"
+            ]
+          },
+          "waitingOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "child",
+              "external",
+              "user",
+              null
+            ]
+          },
+          "end": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "acknowledgedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 350
+              },
+              "handoff": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 350
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 450
+                  },
+                  "place": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri",
+                        "pattern": "^https://",
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "afterward": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 450
+                  }
+                },
+                "required": [
+                  "action",
+                  "reason",
+                  "place",
+                  "afterward"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "at",
+              "acknowledgedAt",
+              "message",
+              "handoff"
+            ],
+            "additionalProperties": false
+          },
+          "run": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 180,
+                "description": "Stable actual source run identifier; null when unknown."
+              },
+              "startedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "startedAt"
+            ],
+            "additionalProperties": false,
+            "description": "Actual run identity and start, not guessed. Null when both unavailable."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "icon",
+          "tint",
+          "state",
+          "observedAt",
+          "workers",
+          "milestones",
+          "links",
+          "kind",
+          "waitingOn",
+          "end",
+          "run"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "native": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "active": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024
+        }
+      },
+      "required": [
+        "observedAt",
+        "total",
+        "active"
+      ],
+      "additionalProperties": false
+    },
+    "system": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "machine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "available": {
+                "type": "number",
+                "minimum": 0
+              },
+              "total": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "previousAvailable": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "unit",
+              "available",
+              "total",
+              "previousAvailable"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 5,
+          "maxItems": 30
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "rssMiB": {
+                "type": "number",
+                "minimum": 0
+              },
+              "previousRssMiB": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 150
+              },
+              "processId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "description": "Stable opaque process instance identity from the observed machine boot, PID and start; null if unavailable. Never use name or rank."
+              }
+            },
+            "required": [
+              "name",
+              "rssMiB",
+              "previousRssMiB",
+              "processId"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "health": {
+          "type": "object",
+          "properties": {
+            "load1": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "load5": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "load15": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "ioSomeAvg10": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "memorySomeAvg10": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "context": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "required": [
+            "load1",
+            "load5",
+            "load15",
+            "ioSomeAvg10",
+            "memorySomeAvg10",
+            "context"
+          ],
+          "additionalProperties": false
+        },
+        "zram": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "present",
+                "absent",
+                "unknown"
+              ]
+            },
+            "physicalBackingMiB": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "logicalTotalMiB": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "previousPhysicalBackingMiB": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "state",
+            "physicalBackingMiB",
+            "logicalTotalMiB",
+            "previousPhysicalBackingMiB"
+          ],
+          "additionalProperties": false
+        },
+        "take": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 350
+        },
+        "rssSample": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "processId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[A-Za-z0-9._:-]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "rssMiB": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "processId",
+              "name",
+              "rssMiB"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 1800,
+          "description": "Compact observed process instance identities and RSS, no command lines or environment. Enables entrants to top-three to compare against prior observations."
+        }
+      },
+      "required": [
+        "machine",
+        "observedAt",
+        "metrics",
+        "processes",
+        "health",
+        "zram",
+        "take",
+        "rssSample"
+      ],
+      "additionalProperties": false
+    },
+    "attention": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "question",
+              "approval"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 350
+          },
+          "raisedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "acknowledgedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "guidance": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 350
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 450
+              },
+              "place": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri",
+                    "pattern": "^https://",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "label",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "afterward": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 450
+              }
+            },
+            "required": [
+              "action",
+              "reason",
+              "place",
+              "afterward"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "kind",
+          "message",
+          "raisedAt",
+          "acknowledgedAt",
+          "guidance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "workTake": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 350
+    }
+  },
+  "required": [
+    "version",
+    "observedAt",
+    "projects",
+    "native",
+    "system",
+    "attention",
+    "workTake"
+  ],
+  "additionalProperties": false
+}

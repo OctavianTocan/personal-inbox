@@ -1,0 +1,276 @@
+/* One inspector, one reading column. No nested cards or widening indent per
+   disclosure. The narrow view uses these same rows; only the outer navigation
+   changes. All type/spacing respond to user text scale. */
+.detail-view {
+  --dv-rail:1.75rem;
+  --dv-gap:.6rem;
+  --dv-inset:calc(var(--dv-rail) + var(--dv-gap));
+  --dv-body:var(--ui-body,1rem);
+  --dv-meta:var(--ui-meta,.875rem);
+  --dv-title:max(1.35rem,var(--font-heading-sm-size,calc(var(--dv-body)*1.25)),calc(var(--dv-body)*1.25));
+  --dv-row-radius:.65rem;
+  --dv-rule:color-mix(in srgb,var(--ink) 12%,transparent);
+  --dv-accent:var(--petrol,var(--ink));
+  --dv-caution:var(--clay,var(--ink));
+  min-width:0;max-width:100%;font-size:var(--dv-body);line-height:1.5;
+  color:var(--ink);padding:.25rem 0 1.5rem;
+  container-type:inline-size;container-name:detail;
+}
+.detail-view,.detail-view *{box-sizing:border-box;min-width:0}
+.detail-view :where(h2,h3,h4,p,dt,dd,span,strong,small,time,a){overflow-wrap:anywhere;word-break:normal}
+.detail-view h2,.detail-view h3,.detail-view h4,.detail-view p,.detail-view dl,.detail-view dd{margin:0}
+.detail-view .dv-heading{padding:.35rem 0 .45rem}
+.detail-view .dv-titleline{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.6rem}
+.detail-view .dv-identity{flex:1;min-width:0}
+.detail-view .dv-identity h2,.detail-view>h2{font-size:var(--dv-title);line-height:1.24;font-weight:650;letter-spacing:-.025em}
+.detail-view .dv-kind{font-size:var(--dv-meta);line-height:1.4;color:var(--soft);margin-top:.18rem}
+.detail-view .dv-titleline :is(.work-mark,.dv-task-mark,.dv-computer-mark){display:grid;place-items:center;flex:none;width:2.55rem;height:2.55rem;border-radius:.9rem;color:var(--dv-accent);background:var(--ground,var(--paper))}
+.detail-view .dv-titleline :is(.work-mark,.dv-task-mark,.dv-computer-mark) svg{width:1.3rem;height:1.3rem}
+.detail-view .dv-titleline .work-mark{background:none}
+.detail-view .dv-titleline .dv-task-mark{color:var(--dv-caution)}
+.detail-view .dv-head-status,.detail-view .dv-task-context{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem .75rem;margin:.5rem 0 .35rem}
+.detail-view .dv-task-context{border-bottom:1px solid var(--dv-rule);padding:0 0 .65rem;margin-bottom:.8rem}
+.detail-view .dv-task-context>p{font-size:var(--dv-meta);font-weight:550}
+.detail-view .dv-time,.detail-view .dv-times,.detail-view .dv-run-times{font-size:var(--dv-meta);line-height:1.4;color:var(--soft);font-variant-numeric:tabular-nums}
+.detail-view .dv-time{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:.12rem .35rem}
+.detail-view .dv-time time{white-space:normal}
+.detail-view .dv-run-times{display:flex;flex-wrap:wrap;gap:.15rem .9rem;margin:.55rem 0 .15rem}
+.detail-view .dv-run-times:empty{display:none}
+.detail-view .dv-status{font-size:var(--dv-meta);line-height:1.4;color:var(--soft);font-weight:500;display:inline-block}
+.detail-view .dv-status.current{color:var(--dv-accent)}
+.detail-view .dv-status.caution{color:var(--dv-caution)}
+.detail-view .dv-status.ended{color:var(--soft)}
+.detail-view .dv-head-status>.dv-status{font-weight:600;font-size:var(--dv-body)}
+.detail-view .dv-evidence{min-width:0}
+.detail-view .dv-prose{font-size:var(--dv-body);line-height:1.58;color:var(--ink);font-weight:400;max-width:67ch;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;margin:.35rem 0 .6rem}
+.detail-view .dv-lead{margin:.5rem 0 .65rem}
+.detail-view .dv-caption,.detail-view .dv-empty,.detail-view .dv-caution,.detail-view .dv-worker-meta{font-size:var(--dv-meta);line-height:1.4;color:var(--soft);font-weight:400}
+.detail-view .dv-caution{color:var(--dv-caution);margin:.35rem 0 .6rem}
+.detail-view .dv-field{margin:.8rem 0 .5rem}
+.detail-view .dv-field :is(h4,.dv-field-label){font-size:var(--dv-meta);font-weight:580;line-height:1.4;margin-bottom:.18rem;color:var(--soft)}
+.detail-view .dv-field .dv-prose{margin-top:.1rem}
+.detail-view .dv-chapter{margin:1.25rem 0 0;min-width:0}
+.detail-view .dv-chapter>h3{font-size:1.05rem;font-weight:650;line-height:1.3;letter-spacing:-.012em;margin:0 0 .3rem}
+.detail-view .dv-chapter>.dv-caption{margin-bottom:.55rem}
+.detail-view .dv-subhead{font-size:var(--dv-meta);font-weight:550;color:var(--soft);line-height:1.4;margin:.35rem 0 .1rem}
+.detail-view .dv-disclosure{background:none;border:0;border-radius:0;margin:0;padding:0;box-shadow:none;width:100%;position:relative}
+.detail-view summary{list-style:none;cursor:pointer;min-height:44px}
+.detail-view summary::-webkit-details-marker{display:none}
+.detail-view .dv-more,.detail-view .dv-rail-row,.detail-view .dv-related,.detail-view .dv-nav{display:grid;align-items:center;gap:var(--dv-gap);min-height:44px;width:100%;padding:.4rem .1rem;color:var(--ink);border-radius:var(--dv-row-radius);text-decoration:none}
+.detail-view .dv-more{grid-template-columns:minmax(0,1fr) 1rem;font-size:var(--dv-meta);font-weight:550;color:var(--soft);padding:.4rem .15rem}
+.detail-view .dv-more small{margin-left:.3rem;font-size:inherit;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.detail-view .dv-subgroup{padding:0 0 .15rem;margin:0;border:0}
+.detail-view .dv-step-tree{position:relative}
+.detail-view .dv-rail-row,.detail-view .dv-related{grid-template-columns:var(--dv-rail) minmax(0,1fr) 1rem;align-items:start}
+.detail-view .dv-nav{grid-template-columns:minmax(0,1fr) 1rem}
+.detail-view :is(.dv-more,.dv-related,.dv-nav,.dv-rail-row)>svg:last-child{width:1rem;height:1rem;align-self:center;color:var(--soft)}
+.detail-view :is(.dv-step,.dv-worker){position:relative;background:none;border:0;border-radius:0;margin:0;padding:0;box-shadow:none;width:100%}
+.detail-view .dv-rail-icon{display:grid;place-items:center;align-self:start;position:relative;width:var(--dv-rail);height:1.5rem;color:var(--soft)}
+.detail-view .dv-rail-icon svg{width:1.05rem;height:1.05rem;display:block}
+.detail-view .dv-rail-icon.current{color:var(--dv-accent)}
+.detail-view .dv-rail-icon.caution{color:var(--dv-caution)}
+.detail-view .dv-step:not(:last-child)::after{content:"";position:absolute;inset-block:2.05rem -.3rem;left:calc(var(--dv-rail)/2 + .1rem);width:1px;background:var(--dv-rule);pointer-events:none}
+.detail-view .dv-row-main,.detail-view .dv-nav-copy{display:grid;gap:.12rem;min-width:0;align-self:center}
+.detail-view .dv-row-title,.detail-view .dv-nav-copy>strong{font-size:var(--dv-body);font-weight:550;line-height:1.35;letter-spacing:-.008em;text-wrap:pretty}
+.detail-view .dv-nav-copy>small,.detail-view .dv-row-meta{font-size:var(--dv-meta);font-weight:400;line-height:1.4;color:var(--soft)}
+.detail-view .dv-row-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.08rem .55rem}
+.detail-view .dv-row-meta>.dv-status{font-size:inherit}
+.detail-view .dv-reveal{margin:0 0 .45rem var(--dv-inset);padding:0 .2rem .2rem 0;min-width:0;border:0;background:none;line-height:1.5}
+.detail-view .dv-reveal .dv-prose{margin:.25rem 0 .5rem}
+.detail-view .dv-worker-meta{margin:.25rem 0 .35rem;font-weight:500}
+.detail-view .dv-observation{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.15rem .5rem;color:var(--soft);font-size:var(--dv-meta);line-height:1.4}
+.detail-view .dv-ack{padding:.4rem 0 .55rem;font-size:var(--dv-meta)}
+.detail-view .dv-ack+.dv-ack{border-top:1px solid var(--dv-rule)}
+.detail-view .dv-ack .dv-time{display:flex}
+.detail-view .dv-links{display:grid;gap:0;min-width:0}
+.detail-view .dv-source{display:flex;align-items:center;min-height:44px;padding:.3rem 0;line-height:1.4;font-weight:550;color:var(--dv-accent);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere;font-size:var(--dv-meta)}
+.detail-view .dv-primary{position:relative;border-radius:.75rem;background:var(--fill,var(--paper));margin:.65rem 0 .1rem;min-width:0}
+.detail-view .dv-primary>.dv-source{display:flex;padding:.55rem 2rem .55rem .75rem;min-height:44px;font-size:var(--dv-body);text-decoration:none;color:var(--ink)}
+.detail-view .dv-primary>svg{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;color:var(--soft);pointer-events:none}
+.detail-view .dv-primary:has(.dv-source:hover){background:var(--dent,var(--fill))}
+.detail-view .dv-nav{color:var(--dv-accent)}
+.detail-view .dv-nav:not(.dv-reveal .dv-nav){border-bottom:1px solid var(--dv-rule);border-radius:0}
+.detail-view .dv-nav:last-child{border-bottom:0}
+.detail-view .dv-related+.dv-related{border-top:1px solid var(--dv-rule);border-radius:0}
+.detail-view .dv-subgroup>.dv-prose:first-child{margin-top:.1rem}
+.detail-view .dv-rail-row:focus-visible,.detail-view .dv-more:focus-visible,.detail-view .dv-related:focus-visible,.detail-view .dv-nav:focus-visible,.detail-view .dv-source:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media (hover:hover){.detail-view :is(.dv-rail-row,.dv-more,.dv-related,.dv-nav):hover{background:var(--ground,var(--fill))}}
+.detail-view .dv-rail-row:active,.detail-view .dv-more:active,.detail-view .dv-related:active,.detail-view .dv-nav:active{background:var(--fill)}
+/* No decor card per metric. Rows align values and change deltas while the
+   shallow bar supplies relative shape. A long label/value wraps at large type. */
+.detail-view .dv-resource-list,.detail-view .dv-processes{min-width:0}
+.detail-view .dv-metric,.detail-view .dv-native,.detail-view .dv-process{padding:.48rem 0 .55rem;border-bottom:1px solid var(--dv-rule)}
+.detail-view .dv-metric:last-child,.detail-view .dv-process:last-child{border-bottom:0}
+.detail-view .dv-native{padding-top:.25rem;border-bottom:0}
+.detail-view .dv-capacity-head,.detail-view .dv-capacity-foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem;min-width:0}
+.detail-view .dv-capacity-head{font-size:var(--dv-body);line-height:1.35}
+.detail-view .dv-capacity-head strong{font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.detail-view .dv-unit{font-size:var(--dv-meta);font-weight:400;color:var(--soft)}
+.detail-view .dv-capacity-foot,.detail-view .dv-change,.detail-view .dv-unknown{color:var(--soft);font-size:var(--dv-meta);font-weight:400;line-height:1.4;font-variant-numeric:tabular-nums}
+.detail-view .dv-capacity-foot .dv-change{font-weight:550;color:var(--ink)}
+.detail-view .dv-capacity-foot .dv-unknown{font-weight:400;color:var(--soft)}
+.detail-view .dv-meter{height:.3rem;border-radius:.3rem;background:var(--fill);margin:.38rem 0 .22rem;overflow:hidden}
+.detail-view .dv-meter>span{display:block;height:100%;border-radius:inherit;background:var(--dv-accent)}
+.detail-view .dv-native>.dv-caption{margin-top:.45rem}
+.detail-view .dv-process-note{font-size:var(--dv-meta);line-height:1.4;color:var(--soft);margin:.32rem 0 0;font-weight:400}
+.detail-view .dv-readings,.detail-view .dv-assignments{margin:.2rem 0 .5rem;font-size:var(--dv-meta);line-height:1.4}
+.detail-view :is(.dv-readings,.dv-assignments)>div{padding:.4rem 0;border-bottom:1px solid var(--dv-rule);min-width:0}
+.detail-view .dv-readings>div{display:flex;justify-content:space-between;align-items:baseline;gap:.15rem .7rem;flex-wrap:wrap}
+.detail-view .dv-readings dt,.detail-view .dv-assignments dd{color:var(--soft)}
+.detail-view .dv-readings dd{font-weight:550;font-variant-numeric:tabular-nums}
+.detail-view .dv-assignments dt{display:flex;align-items:baseline;justify-content:space-between;font-weight:550;font-size:var(--dv-body);flex-wrap:wrap;gap:.35rem}
+.detail-view .dv-assignments dt strong{font-weight:650;font-variant-numeric:tabular-nums}
+.detail-view .dv-assignments dd span{display:block}
+/* Compact home resource shortcut: genuine readings rather than a vague badge. */
+.dv-capacity-link{display:block;padding:.6rem .5rem;min-width:0;max-width:100%;text-decoration:none;color:var(--ink);border-radius:.7rem}
+.dv-capacity-link:hover{background:var(--ground,var(--fill))}
+.dv-capacity-overview{display:grid;grid-template-columns:1.75rem minmax(0,1fr) 1rem;align-items:center;gap:.55rem}
+.dv-capacity-overview>svg:last-child{width:1rem;height:1rem;color:var(--soft)}
+.dv-capacity-overview>.dv-rail-icon{display:grid;place-items:center;color:var(--petrol,var(--ink))}
+.dv-capacity-overview>.dv-rail-icon svg{width:1.15rem;height:1.15rem}
+.dv-capacity-machine{display:grid;gap:.06rem;min-width:0}
+.dv-capacity-machine strong{font-size:var(--ui-body,1rem);line-height:1.35;font-weight:600}
+.dv-capacity-machine small,.dv-quick-readings small{font-size:var(--ui-meta,.875rem);color:var(--soft);line-height:1.4}
+.dv-quick-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.55rem 0 0 2.3rem;align-items:start;font-variant-numeric:tabular-nums}
+.dv-quick-readings>span{display:grid;gap:.1rem;min-width:0}
+.dv-quick-readings b{font-size:var(--ui-body,1rem);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+@container detail (max-width:19rem){.detail-view .dv-head-status,.detail-view .dv-task-context{justify-content:flex-start}.detail-view .dv-reveal{margin-left:var(--dv-inset)}.detail-view .dv-capacity-head,.detail-view .dv-capacity-foot{justify-content:flex-start}.detail-view .dv-observation{justify-content:flex-start}}
+@container detail (max-width:15rem){.detail-view .dv-titleline{gap:.5rem}.detail-view .dv-titleline :is(.work-mark,.dv-task-mark,.dv-computer-mark){width:2rem;height:2rem}.detail-view .dv-reveal{margin-left:.55rem}.detail-view .dv-step:not(:last-child)::after{display:none}.detail-view .dv-row-meta{display:grid;gap:.2rem}.detail-view .dv-more,.detail-view .dv-rail-row,.detail-view .dv-related,.detail-view .dv-nav{gap:.35rem}.detail-view .dv-rail-row,.detail-view .dv-related{grid-template-columns:1.2rem minmax(0,1fr) .85rem}.detail-view .dv-rail-icon{width:1.2rem}.detail-view .dv-identity h2{font-size:max(1.17rem,calc(var(--dv-body)*1.17))}}
+@media(max-width:26rem){.dv-quick-readings{margin-left:0}}
+@media(max-width:17rem){.dv-quick-readings{grid-template-columns:1fr}}
+@media(forced-colors:active){.detail-view .dv-primary{border:1px solid CanvasText}.detail-view .dv-meter{border:1px solid CanvasText}.detail-view .dv-meter>span{background:Highlight}.detail-view .dv-status,.detail-view .dv-source{color:LinkText}}
+
+/* Grid ownership is explicit. Legacy mobile summary selectors used to move
+   the chevron into the centre column at large text; prevent that from forcing
+   a one-letter title column even if an older wrapper stylesheet is present. */
+.detail-view :is(.dv-rail-row,.dv-related)>.dv-rail-icon{grid-column:1;grid-row:1}
+.detail-view :is(.dv-rail-row,.dv-related)>.dv-row-main{grid-column:2;grid-row:1}
+.detail-view :is(.dv-rail-row,.dv-related)>svg:last-child{grid-column:3;grid-row:1}
+.detail-view :is(.dv-more,.dv-nav)>span:first-child{grid-column:1;grid-row:1}
+.detail-view :is(.dv-more,.dv-nav)>svg:last-child{grid-column:2;grid-row:1}
+.detail-view :is(.dv-disclosure,.dv-step,.dv-worker)>summary::before,.detail-view :is(.dv-disclosure,.dv-worker)>summary::after{display:none!important}
+.detail-view .dv-memory-change{display:flex;flex-wrap:wrap;gap:.12rem .45rem;font-weight:550;font-variant-numeric:tabular-nums;color:var(--ink)}
+@container detail (max-width:15rem){
+  .detail-view :is(.dv-rail-row,.dv-related){grid-template-columns:24px minmax(0,1fr) 16px;gap:4px}
+  .detail-view .dv-rail-icon{width:24px;height:24px}.detail-view .dv-rail-icon svg{width:19px;height:19px}
+  .detail-view :is(.dv-more,.dv-nav){grid-template-columns:minmax(0,1fr) 16px;gap:4px}
+  .detail-view :is(.dv-rail-row,.dv-related,.dv-more,.dv-nav)>svg:last-child{width:16px;height:16px}
+  .detail-view .dv-reveal{margin-left:0;padding:0 0 .4rem}.detail-view .dv-primary>svg{width:16px;height:16px;right:10px}.detail-view .dv-primary>.dv-source{padding-right:36px}
+}
+
+.detail-view .dv-row-main>.dv-worker-meta{margin:0;font-size:var(--dv-meta);line-height:1.4;font-weight:400}
+.detail-view .dv-agent-time{margin-top:.04rem;display:block;font-size:var(--dv-meta);color:var(--soft)}
+.detail-view.compact-detail{padding-top:.05rem;padding-bottom:.3rem}
+.detail-view.compact-detail>.dv-nav{margin-top:.15rem}
+.detail-view.compact-detail>.dv-disclosure{margin-top:.15rem}
+.detail-view.compact-detail>.dv-chapter{margin-top:.9rem}
+
+.detail-view .dv-source-origin{margin-top:.55rem;line-height:1.4}
+.detail-view .dv-source-origin+.dv-primary{margin-top:.25rem}
+
+/* If the row already shows its entire source sentence, don't repeat it in
+   the inline expansion. A clipped preview retains the complete paragraph,
+   including after an exact Bionic/Code layout change. Keep the header stable. */
+@supports selector(details:has(>summary)) {
+  .work-entry:has(>summary .evidence-preview[data-preview-visible]:not([data-overflow])) .compact-detail .dv-preview-repeat,
+  .task-record:has(>summary .evidence-preview[data-preview-visible]:not([data-overflow])) .compact-detail .dv-preview-repeat{display:none}
+}
+@container detail (max-width:15rem){
+  .detail-view .dv-chapter{margin-top:.8rem}
+  .detail-view .dv-heading{padding-bottom:.25rem}
+  .detail-view .dv-titleline{margin-bottom:.4rem}
+}
+
+/* Long checkpoints keep the actual source and current action reachable before
+   the reading fold. The disclosure label stays fixed as the exact source
+   paragraph replaces its sentence preview below, including enlarged text. */
+.detail-view .dv-evidence-actions{margin:.5rem 0 .65rem}
+.detail-view .dv-evidence-actions .dv-primary{margin:.2rem 0 .15rem}
+.detail-view .dv-next-shortcut{display:grid;grid-template-columns:minmax(0,1fr) 1rem;align-items:center;gap:.45rem;min-height:44px;color:var(--ink);font-size:var(--dv-meta);line-height:1.4;padding:.25rem .1rem;text-decoration:none;border-radius:var(--dv-row-radius)}
+.detail-view .dv-next-shortcut strong{color:var(--dv-accent);font-weight:550}
+.detail-view .dv-next-shortcut svg{width:1rem;height:1rem;color:var(--soft)}
+.detail-view .dv-next-shortcut:focus-visible,.detail-view .dv-evidence-fold>summary:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.detail-view .dv-evidence-fold>summary,.detail-view .dv-evidence-teaser,.detail-view .dv-evidence-teaser>.dv-prose{display:block}
+.detail-view .dv-evidence-fold[open]:not([data-motion-closing])>summary .dv-evidence-teaser{display:none}
+.detail-view .dv-evidence-fold>summary>.dv-more{color:var(--dv-accent);padding-left:0;padding-right:0}
+.detail-view .dv-evidence-fold>summary>.dv-more>svg{transition:transform 240ms var(--motion-rest)}
+.detail-view .dv-evidence-fold[open]:not([data-motion-closing])>summary>.dv-more>svg{transform:rotate(90deg)}
+.detail-view .dv-evidence-fold .dv-evidence-teaser>.dv-prose,.detail-view .dv-evidence-fold>.dv-subgroup>.dv-prose:first-child{margin-top:.1rem}
+@container detail (max-width:10rem){
+  .detail-view .dv-titleline{display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem}
+  .detail-view .dv-titleline .work-mark{width:28px;height:28px;align-self:start}
+  .detail-view .dv-titleline .work-mark svg{width:18px;height:18px}
+  .detail-view .dv-titleline .work-mark::before{inset:0}
+  .detail-view .dv-next-shortcut{grid-template-columns:minmax(0,1fr) 16px;gap:4px}
+  .detail-view .dv-next-shortcut svg{width:16px;height:16px}
+}
+
+.detail-view .dv-secondary-source{margin:.05rem 0 .25rem;padding:0 .1rem}
+.detail-view .dv-evidence-actions>details[data-disclosure-key$=':other-project-links']{margin:.1rem 0 .25rem}
+
+/* A source-backed explicit request comes before the recorded account. */
+.detail-view .dv-evidence>.dv-chapter{margin:.45rem 0 .45rem}
+.detail-view .dv-evidence>.dv-chapter>h3{font-size:var(--dv-meta);font-weight:550;color:var(--dv-accent);margin:0}
+
+.detail-view .dv-more-copy{display:grid;gap:.1rem;min-width:0}
+.detail-view .dv-more-copy>.dv-more-meta{font-size:var(--dv-meta);line-height:1.35;color:var(--soft);font-weight:400}
+
+
+/* Hierarchy by contrast and chapter role, no extra list spacing. A last
+   expanded step continues the same rail up to the end of its evidence. */
+.detail-view .dv-chapter>h3{font-size:max(var(--dv-body),1.08rem);font-weight:650;letter-spacing:-.018em}
+.detail-view .dv-more{color:var(--ink)}
+.detail-view .dv-more small{color:var(--soft)}
+.detail-view .dv-step:last-child[open]::after{content:"";position:absolute;inset-block:2.05rem .3rem;left:calc(var(--dv-rail)/2 + .1rem);width:1px;background:var(--dv-rule);pointer-events:none}
+.detail-view .dv-primary{background:var(--surface)}
+@container detail (max-width:15rem){.detail-view .dv-step:last-child[open]::after{display:none}}
+
+/* Capacity only: one reading hierarchy, separately scoped native and sampled-machine facts. */
+.cap-shortcut{padding:.35rem .25rem;min-height:44px;display:grid;align-content:center;gap:.12rem}.cap-shortcut-main,.cap-shortcut-meta{display:flex;align-items:baseline;gap:.15rem .5rem;flex-wrap:wrap;min-width:0}.cap-shortcut-main strong{font-size:var(--ui-body);font-weight:550}.cap-shortcut-main>span,.cap-shortcut-main small{font-size:var(--ui-meta);color:var(--soft);font-weight:400}.cap-shortcut-main>svg{width:1rem;height:1rem;margin-left:auto;color:var(--soft);align-self:center;flex:none}.cap-shortcut-meta{font-size:var(--ui-meta);color:var(--soft);line-height:1.35}.cap-shortcut-main>strong small{display:inline}.cap-shortcut:focus-visible{outline:2px solid var(--focus);outline-offset:1px}.work-list-head.cap-work-heading{align-items:center;flex-wrap:wrap}.cap-work-heading .cap-shortcut{margin-left:auto;padding-inline:.35rem}.computer-detail .cap-scope{display:flex;gap:.12rem .5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.computer-detail .cap-scope h3{margin:0}.computer-detail .cap-scope .dv-time{font-size:var(--dv-meta)}.computer-detail .cap-table-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:.15rem .5rem;padding:.38rem 0}.computer-detail .cap-table-row strong{font-size:var(--dv-body);font-weight:600;justify-self:end;text-align:right;font-variant-numeric:tabular-nums}.computer-detail .cap-metric-name{font-size:var(--dv-body);font-weight:500;line-height:1.35}.computer-detail .cap-metric-percent,.computer-detail .cap-table-row .dv-change{font-size:var(--dv-meta);line-height:1.35;color:var(--soft)}.computer-detail .cap-table-row .dv-change{justify-self:end}.computer-detail .cap-machine-group>summary>span{display:grid;gap:.1rem;min-width:0}.computer-detail .cap-machine-group>summary strong{font-weight:550}.computer-detail .cap-machine-group>summary small{font-size:var(--dv-meta);color:var(--soft);line-height:1.35}.computer-detail .cap-owner-context{font-size:var(--dv-meta);color:var(--soft);line-height:1.35}.computer-detail .dv-native .dv-capacity-head strong{font-size:var(--dv-body)}
+@container detail (max-width:17em){.computer-detail .cap-table-row{grid-template-columns:minmax(0,1fr)}.computer-detail .cap-table-row strong,.computer-detail .cap-table-row .dv-change{justify-self:start;text-align:left}.computer-detail .cap-scope{display:grid}}
+
+.computer-detail .cap-scope h3{font-size:var(--dv-body);font-weight:550;line-height:1.35}
+@container inbox (max-width:17em){.cap-shortcut.cap-compact .cap-shortcut-meta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cap-shortcut-main{gap:.15rem .3rem}.cap-shortcut-main>strong small{display:block}.cap-shortcut{padding:.2rem .15rem}}
+
+.computer-detail.cap-hybrid .cap-title .dv-titleline{margin-bottom:0}.computer-detail.cap-hybrid .cap-title{padding:.25rem 0 .45rem}.computer-detail .cap-native-summary{padding:.2rem 0 .55rem;border-bottom:1px solid var(--dv-rule)}.computer-detail .cap-native-summary h3{font-size:var(--dv-body);font-weight:550;line-height:1.35}.computer-detail .cap-native-summary .dv-capacity-foot{justify-content:flex-start}.computer-detail.cap-hybrid .dv-chapter{margin-top:1rem}.computer-detail.cap-hybrid .cap-scope+.dv-caption{margin-top:.1rem}.computer-detail.cap-hybrid .cap-table-row{padding:.35rem 0}.computer-detail .cap-native-summary .dv-capacity-head strong{font-weight:600}.computer-detail.cap-hybrid .cap-table-row .dv-unit{font-weight:400}.cap-shortcut.cap-hybrid .cap-shortcut-main>span{display:inline}.cap-shortcut.cap-hybrid .cap-shortcut-meta{margin-top:0}
+@container detail (max-width:17em){.computer-detail.cap-hybrid .cap-table-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.12rem .25rem}.computer-detail.cap-hybrid .cap-table-row strong,.computer-detail.cap-hybrid .cap-table-row .dv-change{justify-self:end;text-align:right}.computer-detail.cap-hybrid .cap-scope{gap:.15rem}.computer-detail.cap-hybrid .dv-chapter{margin-top:.65rem}.computer-detail.cap-hybrid .cap-title{padding:.1rem 0 .25rem}.computer-detail .cap-native-summary{padding:.1rem 0 .35rem}}
+@container inbox (max-width:17em){.cap-shortcut.cap-hybrid .cap-shortcut-meta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cap-shortcut.cap-hybrid .cap-shortcut-main{gap:.05rem .3rem}.cap-shortcut.cap-hybrid .cap-shortcut-main>svg{margin-left:auto}}
+
+.computer-detail .cap-stale-scope .dv-time{color:var(--dv-caution)}.computer-detail .cap-assignment-summary{margin-top:-.25rem}.computer-detail.cap-hybrid .cap-native-summary .dv-capacity-foot{gap:.1rem .35rem}
+@container inbox (max-width:17em){.cap-shortcut.cap-hybrid .cap-shortcut-main>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cap-shortcut.cap-hybrid .cap-shortcut-main{flex-wrap:nowrap}.cap-shortcut.cap-hybrid{min-height:44px}}
+
+/* Host-only enlarged text deserves the same stacked identity geometry as
+   browser/root enlargement; the text remains at the user's effective scale. */
+@container detail (max-width:10em){
+ .detail-view .dv-titleline{display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem}
+ .detail-view .dv-titleline .work-mark{width:28px;height:28px;align-self:start}
+ .detail-view .dv-titleline .work-mark svg{width:18px;height:18px}
+ .detail-view .dv-titleline .work-mark::before{inset:0}
+}
+/* The task type is already written immediately below its title; remove
+   only that duplicate flag at extreme effective width, reclaiming the
+   space needed for the real owner action. Project identity marks remain. */
+@container detail (max-width:10em){
+ .detail-view.task-detail .dv-titleline>.dv-task-mark{display:none}
+}
+
+.detail-view.handoff-detail .dv-titleline .dv-task-mark{color:var(--dv-accent)}
+
+/* Selected deep routes expose the actual destination before extended evidence. */
+.detail-view .dv-selected-sources{margin:.2rem 0 .45rem;min-width:0}.detail-view .dv-selected-sources .dv-disclosure{margin:0}.detail-view .dv-worker-context{display:grid;gap:.22rem;margin:.25rem 0 .7rem;min-width:0}.detail-view .dv-worker-context>.dv-caption,.detail-view .dv-worker-context>.dv-worker-meta{margin:0}.detail-view .dv-worker-context>.dv-agent-time{display:block}
+
+/* Selected step parent context is a quiet actual internal route and an explicitly project-scoped time. */
+.detail-view .dv-selected-step-context{display:grid;gap:.08rem;margin:.2rem 0 .55rem;min-width:0}.detail-view :is(.dv-step-context-link,.dv-worker-parent-link){display:grid;grid-template-columns:minmax(0,1fr) 1rem;gap:.4rem;align-items:center;min-height:44px;padding:.18rem 0;font-size:var(--dv-meta);line-height:1.4;font-weight:500;color:var(--ink);text-decoration:none;border-radius:var(--dv-row-radius);overflow-wrap:anywhere}.detail-view :is(.dv-step-context-link,.dv-worker-parent-link)>svg{width:1rem;height:1rem;color:var(--soft)}.detail-view :is(.dv-step-context-link,.dv-worker-parent-link):focus-visible{outline:2px solid var(--focus);outline-offset:1px}.detail-view :is(.dv-step-context-link,.dv-worker-parent-link):hover{text-decoration:underline;text-underline-offset:.18em}
+@container detail (max-width:10em){.detail-view :is(.dv-step-context-link,.dv-worker-parent-link){display:block;text-decoration:underline;text-underline-offset:.18em;line-height:1.35}.detail-view :is(.dv-step-context-link,.dv-worker-parent-link)>svg{display:none}.detail-view .dv-selected-step-context{margin-bottom:.35rem}}
+.detail-view .dv-step-context-owner{font-size:var(--dv-meta);line-height:1.35;color:var(--soft);margin:0;overflow-wrap:anywhere}
+/* A deliberately selected step has a full title measure at the smallest
+   effective viewport. Its written state and disclosure affordance stay visible
+   together below; ordinary tree rows retain their rail. */
+@container detail (max-width:10em){
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary{grid-template-columns:24px minmax(0,1fr) 16px;gap:.12rem 4px;align-items:center}
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary>.dv-row-main{display:contents}
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary .dv-row-title{grid-column:1/-1;grid-row:1}
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary .dv-row-meta{grid-column:2;grid-row:2}
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary>.dv-rail-icon{grid-row:2}
+ .detail-view :is(.dv-step-selected,.dv-worker-selected)>summary>svg:last-child{grid-row:2}
+}

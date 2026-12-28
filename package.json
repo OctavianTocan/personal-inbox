@@ -1,0 +1,22 @@
+{
+  "name": "personal-inbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "verify:portable": "node scripts/verify-portable.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@modelcontextprotocol/server": "2.3.0",
+    "@openai/mcp-extensions": "0.3.0",
+    "esbuild": "0.27.3",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.3.0"
+  },
+  "version": "1.0.0"
+}

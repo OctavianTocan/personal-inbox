@@ -1,0 +1,487 @@
+/* Native host paper and type. Two inks give purpose to an otherwise neutral
+   interface: petrol marks work/source navigation, clay marks decisions or
+   uncertainty. Reader tokens live in reader.css and remain shared. */
+:root {
+  color-scheme:light dark;
+  --paper:var(--color-background-primary,light-dark(#fff,#181818));
+  --ink:var(--color-text-primary,light-dark(#1a1c1f,#f4f4f4));
+  --soft:var(--color-text-secondary,light-dark(#575757,#b3b3b3));
+  --petrol:#285758;--clay:#87492d;
+  --surface:color-mix(in srgb,var(--ink) 3.5%,var(--paper));
+  --ground:var(--surface);--fill:color-mix(in srgb,var(--ink) 7%,var(--paper));
+  --dent:color-mix(in srgb,var(--ink) 14%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 13%,var(--paper));
+  --hairline:var(--line);--middle:color-mix(in srgb,var(--ink) 45%,var(--paper));
+  --clay-wash:color-mix(in srgb,var(--clay) 8%,var(--paper));
+  --focus:var(--color-ring-primary,var(--petrol));
+  --shadow:0 12px 26px -5px light-dark(#00000017,#ffffff0b),0 2px 6px light-dark(#0000000a,#00000022);
+  --font:var(--font-sans,var(--font-family-sans,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif));
+  --ui-body:var(--font-text-md-size,1rem);--ui-meta:var(--font-text-sm-size,.875rem);
+  --ui-title:var(--font-heading-sm-size,1.25rem);--ui-strong:var(--font-weight-semibold,650);--ui-medium:var(--font-weight-medium,550);
+  --body-line:var(--font-text-md-line-height,1.55);--meta-line:var(--font-text-sm-line-height,1.42);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.5rem;--space-6:2rem;
+  --row-rail:1.5rem;--row-gap:.5rem;--row-radius:.8rem;--panel-radius:1.3rem;--hit:44px;
+  font-family:var(--font);font-size:100%;font-optical-sizing:auto;
+}
+:root[data-theme=dark]{--petrol:#a4d5ca;--clay:#eab592}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink)}
+body{font-family:var(--font);font-size:var(--ui-body);line-height:var(--body-line);font-weight:400}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}
+a,button,summary,input,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main:focus,.pane-scroll:focus{outline:none}svg{display:block;width:1.25rem;height:1.25rem;flex:none;fill:currentColor}
+h1,h2,h3,h4,p,dl,dd,ol,ul{margin:0}h1,h2,h3,h4,p,small,strong,span,time,a{min-width:0;overflow-wrap:anywhere}p{text-wrap:pretty}strong,b{font-weight:var(--ui-strong)}
+h1{font-size:var(--ui-title);line-height:1.23;letter-spacing:-.03em;font-weight:var(--ui-strong)}
+h2{font-size:var(--ui-body);line-height:1.35;letter-spacing:-.014em;font-weight:var(--ui-strong)}
+small,.meta{font-size:var(--ui-meta);line-height:var(--meta-line);color:var(--soft);font-weight:400}
+time,.section-count,.shelf-count,.choice-count,.row-time,.step-progress{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+.skip{position:fixed;top:.5rem;left:.5rem;padding:.75rem;transform:translateY(-200%);z-index:20;background:var(--paper)}.skip:focus{transform:none;top:max(.5rem,calc(var(--safe-area-top,0px) + 6px));left:max(.5rem,calc(var(--safe-area-left,0px) + 6px));max-width:max(0px,calc(100vw - max(.5rem,calc(var(--safe-area-left,0px) + 6px)) - max(.5rem,calc(var(--safe-area-right,0px) + 6px))))}
+/* The host owns the outer fullscreen and composer. This one grid reserves the
+   exact advertised inset (not both the safe area and the composer). Each pane
+   scrolls independently so looking up a worker never moves the work list. */
+.workspace{height:100dvh;max-width:78rem;margin-inline:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-inline:max(12px,var(--safe-area-left,0px)) max(12px,var(--safe-area-right,0px));padding-block:max(.3rem,var(--safe-area-top,0px)) max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px));min-width:0;container:inbox / inline-size}
+.workspace[data-layout=wide]{padding-inline:max(clamp(20px,3vw,40px),var(--safe-area-left,0px)) max(clamp(20px,3vw,40px),var(--safe-area-right,0px))}
+.toolbar{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) max-content auto;gap:0 .35rem;align-items:center;padding:0 .25rem .55rem;border-bottom:1px solid var(--line);min-width:0;background:var(--paper)}
+#dock{display:contents}#dock h1{grid-area:1/1;align-self:center}#dock .dateline{grid-area:2/1/3/-1;font-size:var(--ui-meta);line-height:var(--meta-line);color:var(--soft)}
+#reading-controls{grid-area:1/2;min-width:0;max-width:100%}#reading-controls .blood-case-reading{justify-content:flex-end;margin:0}#search-action{grid-area:1/3;min-width:0;justify-self:end}
+.iconbtn{display:grid;place-items:center;min-height:var(--hit);min-width:var(--hit);border-radius:50%;color:var(--soft);flex:none}.iconbtn svg{width:20px;height:20px}
+.iconbtn.is-active{color:var(--petrol);background:var(--ground)}.back-link{grid-area:1/1;display:flex;align-items:center;gap:.45rem;min-height:var(--hit);padding:.25rem .13rem;color:var(--petrol);font-size:var(--ui-body);font-weight:var(--ui-medium);border-radius:.5rem;max-width:100%;min-width:0}
+.back-link svg{width:1.1rem;height:1.1rem}.back-link span{min-width:0;overflow-wrap:anywhere}
+.fresh{grid-row:2;margin:.35rem .25rem .3rem;padding:.55rem .65rem;background:var(--clay-wash);color:var(--clay);font-size:var(--ui-meta);line-height:1.43;border-radius:.6rem}
+.fresh[data-kind="manual"]{background:color-mix(in srgb,var(--petrol) 8%,var(--paper));color:var(--petrol)}
+.layout{grid-row:3;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.workspace[data-layout=wide] .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(18px,2.7vw,36px)}
+.pane-scroll{position:relative;min-width:0;min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding-block:1rem;padding:.5rem .3rem 1.2rem}
+.workspace[data-layout=wide] .pane-scroll{scrollbar-gutter:stable;padding:.85rem .55rem 1.4rem}
+.workspace[data-layout=wide] .inspector-pane{border-left:1px solid var(--line);padding-left:clamp(18px,2.6vw,32px)}
+.workspace[data-layout=narrow] .inspector-pane{grid-column:1;grid-row:1}.workspace[data-layout=wide] .mobile-overview{display:none}
+/* Natural scroll clipping and the native scrollbar keep every visible pixel
+   legible; do not dissolve source text at a pane edge. */
+/* At large type, a real second row is preferable to a sliver of Back text. */
+@container inbox (max-width:17em){
+ .toolbar{grid-template-columns:minmax(0,1fr) auto;gap:.15rem .3rem;align-items:start}
+ #dock h1,.back-link{grid-area:1/1}#search-action{grid-area:1/2}#dock .dateline{grid-area:2/1/3/-1}
+ #reading-controls{grid-area:3/1/4/-1;justify-self:start}#reading-controls .blood-case-reading{justify-content:flex-start}
+ .workspace[data-view=detail] #reading-controls{grid-area:2/1/3/-1}
+}
+@media (hover:hover){.iconbtn:hover,.back-link:hover,.task-item:hover,.attention-row>summary:hover,.work-summary:hover,.group-more>summary:hover,.shelf>summary:hover,.inspector-back:hover,.text-action:hover{background:var(--fill)}}
+/* One compact action queue, not a repeated dashboard of badges and metrics. */
+.section-heading{display:flex;align-items:baseline;justify-content:flex-start;gap:.4rem .6rem;flex-wrap:wrap;margin-bottom:.3rem;min-width:0}
+.section-count{font-size:var(--ui-meta);line-height:var(--meta-line);color:var(--soft)}.attention-count{color:var(--clay);font-weight:var(--ui-medium)}
+.task-section{padding:.1rem 0 .45rem}.task-section .section-heading{padding-inline:.25rem}
+.task-list{display:flex;flex-direction:column;gap:0;min-width:0}.task-record,.task-item{border-radius:var(--row-radius);min-width:0}
+.task-record>summary,.task-item{display:grid;grid-template-columns:var(--row-rail) minmax(0,1fr) 1rem;align-items:start;gap:var(--row-gap);padding:.42rem .25rem;min-height:var(--hit);border-radius:var(--row-radius);list-style:none;cursor:pointer;min-width:0}
+summary::-webkit-details-marker{display:none}summary::marker{content:''}
+.task-icon{width:var(--row-rail);height:1.45rem;display:grid;place-items:center;color:var(--clay);align-self:start}.task-icon svg{width:1.1rem;height:1.1rem}
+.assigned-record .task-icon{color:var(--petrol)}.task-copy{display:block;min-width:0}.task-copy strong{display:block;font-size:var(--ui-body);line-height:1.32;color:var(--ink);font-weight:var(--ui-medium)}
+.task-record .task-copy strong{color:var(--clay)}.task-copy small,.task-context{display:block;margin-top:.06rem;font-size:var(--ui-meta);line-height:var(--meta-line)}
+.task-line,.work-title-line{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.15rem .5rem;align-items:baseline;min-width:0}
+.task-line>.row-time{margin-top:0}.row-time{max-width:7rem;text-align:right;font-size:var(--ui-meta);line-height:1.35;white-space:normal;color:var(--soft);font-weight:400}
+.evidence-preview{display:block;min-width:0;font-size:var(--ui-meta);line-height:1.43;color:var(--soft);font-weight:400;white-space:normal;overflow:hidden;overflow-wrap:anywhere;max-block-size:2.86em;position:relative;margin-top:.12rem}
+.task-evidence{max-block-size:1.43em}.evidence-preview[data-overflow]{mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.task-evidence[data-overflow]{mask-image:linear-gradient(to right,#000 75%,transparent 100%)}
+.row-chevron{display:grid;place-items:center;color:var(--soft);width:1rem;height:1.4rem;align-self:start}.row-chevron svg{width:1rem;height:1rem}
+.group-more>summary{display:flex;align-items:center;justify-content:space-between;gap:.55rem;list-style:none;min-height:var(--hit);padding:.35rem .25rem;border-radius:.6rem;cursor:pointer;font-size:var(--ui-meta);line-height:var(--meta-line);color:var(--petrol);font-weight:var(--ui-medium)}
+.group-more>summary>svg{width:1rem;height:1rem;color:var(--soft)}.group-more .more-body{padding:.1rem 0 .35rem}
+.task-more>summary{border-top:1px solid var(--line);border-radius:0;color:var(--soft)}.task-more .more-body{padding-bottom:.2rem}.task-more .kind-label{margin-top:.25rem}
+.quiet-empty{font-size:var(--ui-meta);color:var(--soft);padding:.25rem .2rem .55rem}
+.task-record[open],.work-entry[open]{background:var(--surface);box-shadow:var(--shadow);border-radius:var(--row-radius)}
+.inline-detail{padding:.15rem .8rem .25rem;min-width:0}
+.workspace[data-layout=wide] [data-inspector-desktop]>.inline-detail{display:none!important}
+.workspace[data-layout=wide] [data-inspector-desktop][data-selected]{background:var(--surface);box-shadow:var(--shadow)}
+.workspace[data-layout=wide] [data-inspector-desktop][data-selected]>summary .row-chevron{transform:none;color:var(--petrol)}
+/* State-first triage. The active leaves never hide behind a redundant family
+   folder. Related leaves share a subtle rail and only repeat differing facts. */
+.work-list-head{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shelf{margin-top:.2rem;padding-block:0 .3rem;min-width:0;border-bottom:1px solid var(--line)}
+.shelf:last-child{border-bottom:0}.shelf>summary{display:flex;align-items:center;gap:.5rem;min-height:var(--hit);padding:.22rem .25rem;border-radius:.55rem;list-style:none;cursor:pointer}
+.shelf>summary h2{color:var(--ink);font-size:var(--ui-body);font-weight:var(--ui-strong)}
+.shelf.working>summary h2,.shelf.waiting>summary h2{color:var(--petrol)}.shelf.last-known>summary h2{color:var(--clay)}
+.shelf-count{font-size:var(--ui-meta);color:var(--soft);font-weight:400}.shelf>summary>svg{width:1rem;height:1rem;color:var(--soft);margin-left:auto}
+.shelf-body{padding-bottom:.25rem}.shelf-kind{display:flex;flex-direction:column;min-width:0}.shelf-kind+.shelf-kind{margin-top:.65rem}
+.kind-label{font-size:var(--ui-meta);font-weight:var(--ui-medium);color:var(--soft);line-height:1.4;margin:.1rem .25rem .2rem;letter-spacing:0}
+.shelf-explanation{color:var(--clay);font-size:var(--ui-meta);line-height:1.4;margin:.12rem .25rem .5rem}
+.thread-cluster{position:relative;margin:.15rem 0 .35rem;min-width:0}
+.cluster-label{display:flex;align-items:center;gap:.3rem;padding:.25rem .25rem .1rem;color:var(--soft);font-size:var(--ui-meta);line-height:1.4}
+.cluster-label span{display:flex;align-items:center;gap:.34rem;min-width:0;flex-wrap:wrap}.cluster-label svg{width:1.05rem;height:1.05rem;color:var(--petrol)}
+.cluster-rows{position:relative}.cluster-rows:before{content:'';position:absolute;left:calc(var(--row-rail)/2 + .25rem);top:.35rem;bottom:.4rem;width:1px;background:var(--line);pointer-events:none}
+.work-entry{min-width:0;position:relative;border-radius:var(--row-radius)}
+.work-summary{display:grid;grid-template-columns:var(--row-rail) minmax(0,1fr) 1rem;gap:var(--row-gap);align-items:start;padding:.47rem .25rem;min-height:var(--hit);border-radius:var(--row-radius);list-style:none;cursor:pointer;min-width:0}
+.closed-mark{display:grid;place-items:center;width:var(--row-rail);height:1.65rem;position:relative;z-index:1}.work-mark{display:grid;place-items:center;width:var(--row-rail);height:1.65rem;color:var(--petrol);background:var(--paper)}.work-mark svg{width:1.1rem;height:1.1rem}
+.work-entry:is([open],[data-selected]) .work-mark{background:transparent}.work-name{display:block;min-width:0}.work-title-line>strong{font-size:var(--ui-body);line-height:1.32;font-weight:var(--ui-medium);letter-spacing:-.008em;display:block;word-break:normal}
+.row-health{display:block;font-size:var(--ui-meta);line-height:1.4;color:var(--soft);font-weight:var(--ui-medium);margin-top:.12rem}.attention-text{color:var(--clay)}
+.work-bottom{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.05rem .55rem;margin-top:.18rem}.agent-caption{color:var(--soft);font-size:var(--ui-meta);line-height:1.4;flex:1 1 8rem;min-width:0}
+.step-progress{display:flex;align-items:center;gap:.3rem;flex:none;color:var(--soft);font-size:var(--ui-meta)}.step-progress small{font-size:inherit;color:inherit}
+.step-strip{width:1.85rem;height:3px;border-radius:4px;background:var(--line);display:inline-block;overflow:hidden;vertical-align:middle}.step-strip>i{display:block;height:100%;border-radius:4px;background:var(--petrol)}
+.relation-caption{display:block;color:var(--soft);font-size:var(--ui-meta);margin-top:.06rem;min-width:0;max-width:100%;overflow-wrap:anywhere}
+@container inbox (max-width:17em){
+ .task-record>summary,.task-item,.work-summary{grid-template-columns:22px minmax(0,1fr) 16px;gap:4px;padding:.4rem .12rem}
+ .task-icon,.closed-mark,.work-mark{width:22px;height:28px}.task-icon svg,.work-mark svg{width:18px;height:18px}.row-chevron{width:16px;height:27px}.row-chevron svg{width:15px;height:15px}
+ .task-line,.work-title-line{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem}.row-time{text-align:left;max-width:none}
+ .work-bottom{display:block}.agent-caption{display:block}.step-progress{margin-top:.1rem}.inline-detail{padding:.1rem .15rem .25rem}
+}
+/* Search keeps the same shelf/row anatomy; a native sheet is the only filter. */
+.search-section{position:sticky;top:0;z-index:3;background:var(--paper);padding:.1rem .2rem .45rem}
+.search-top{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}.search-field{display:flex;align-items:center;gap:.45rem;flex:1 1 12rem;background:var(--surface);border-radius:.7rem;min-height:var(--hit);padding:.45rem .65rem;min-width:0}
+.search-field svg{width:1.1rem;height:1.1rem;color:var(--soft)}.search-field input{padding:0;min-width:0;width:100%;border:none;background:none;outline-offset:4px;font-size:var(--ui-body)}
+.filter-trigger{display:flex;align-items:center;gap:.4rem;min-height:var(--hit);padding:.4rem .55rem;border-radius:.7rem;max-width:100%;font-weight:var(--ui-medium);color:var(--petrol);font-size:var(--ui-meta);background:var(--surface)}.filter-trigger svg{width:1rem;height:1rem}
+.search-count{margin:.35rem .2rem 0;color:var(--soft);font-size:var(--ui-meta)}
+/* Desktop has a real reading pane, using space with context instead of a
+   larger font or a full-width page slide. The same content is focused on phone. */
+.inspector-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem;min-height:var(--hit);margin-bottom:.3rem;background:var(--paper);z-index:2;border-bottom:1px solid var(--line)}
+.workspace[data-layout=narrow] .inspector-top{display:none}
+.inspector-back{display:flex;align-items:center;gap:.35rem;min-height:var(--hit);color:var(--petrol);font-size:var(--ui-meta);font-weight:var(--ui-medium);padding:0 .25rem;border-radius:.5rem}.inspector-back svg{width:1rem;height:1rem}
+.inspector-overview{padding:.2rem 0 1rem;min-width:0;max-width:65ch}
+.brief-section{margin-bottom:1.25rem}.brief-section>.section-heading{margin-bottom:.55rem}.brief-prose{font-size:var(--ui-body);line-height:1.6;max-width:56ch;margin:.4rem 0 .8rem}
+.mobile-overview{border-top:1px solid var(--line);margin-top:1rem;padding-top:.45rem}.brief-more .more-body .brief-section .section-heading{display:none}
+.empty-state,.initial-state{display:flex;align-items:flex-start;flex-direction:column;gap:.55rem;max-width:52ch;padding:1.15rem .4rem;color:var(--ink)}
+.empty-state p,.initial-state p{color:var(--soft);font-size:var(--ui-body);line-height:1.55}.empty-sign{width:2.6rem;height:2.6rem;display:grid;place-items:center;background:var(--ground);border-radius:1rem;color:var(--petrol)}
+/* Empty query recovery should remain immediately useful at large text sizes.
+   The decorative mark is not a text/control target; preserve scalable type
+   and native action sizing while holding its normal optical footprint. */
+.search-empty{gap:clamp(8px,.55rem,12px);padding:clamp(18px,1.15rem,24px) .4rem}.search-empty .empty-sign{width:42px;height:42px;border-radius:16px;flex-shrink:0}.search-empty .empty-sign svg{width:22px;height:22px}.search-empty p{line-height:1.4}
+.text-action,.route-link,.source-link,.link{color:var(--petrol);font-weight:var(--ui-medium);font-size:var(--ui-meta);line-height:1.4;min-height:var(--hit);display:inline-flex;align-items:center;gap:.35rem;max-width:100%;border-radius:.5rem;overflow-wrap:anywhere}
+.text-action{padding:.3rem .6rem;background:var(--surface)}.source-link,.link{text-decoration:underline;text-underline-offset:3px}.route-link svg{width:1rem;height:1rem}
+/* Native dialogs stay above the scroller and use neutral paper; no tinted
+   sheet rim, desktop horizontal slide or transient opacity that hides focus. */
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:var(--panel-radius);box-shadow:0 18px 48px -12px #0005;padding:.75rem 1rem 1rem;max-width:min(100% - 24px,31rem);max-height:calc(100dvh - max(var(--safe-area-top,0px),12px) - max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),12px));overflow:auto;min-width:0}
+dialog::backdrop{background:#0005}.sheethead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;min-height:var(--hit)}.sheethead h2{font-size:var(--ui-title);line-height:1.25;min-width:0}
+#filter-sheet{width:27rem}#filter-choices{display:flex;flex-direction:column;gap:.12rem}.state-choice{display:flex;align-items:center;gap:.7rem;min-height:var(--hit);padding:.45rem .65rem;text-align:left;border-radius:.55rem;font-size:var(--ui-body)}.state-choice>span:first-child{flex:1;min-width:0}.choice-count{font-size:var(--ui-meta);color:var(--soft)}.state-choice[aria-pressed=true]{background:var(--surface);color:var(--petrol);font-weight:var(--ui-medium)}.state-choice svg{width:1.1rem;height:1.1rem}
+#source-sheet{width:29rem}#source-url{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;min-height:var(--hit);padding:.5rem .6rem;font-size:var(--ui-meta)}.source-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .75rem;margin:.5rem 0;color:var(--petrol)}.source-actions button{background:var(--surface);border-radius:.6rem;padding:.5rem .65rem;min-height:var(--hit);font-size:var(--ui-meta);font-weight:var(--ui-medium)}#source-sheet p{font-size:var(--ui-meta);color:var(--soft);line-height:1.45}
+@media(max-width:37.5rem){dialog{margin:auto max(var(--safe-area-right,0px),8px) max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),8px) max(var(--safe-area-left,0px),8px);max-width:calc(100% - 16px);width:auto!important;border-radius:var(--panel-radius) var(--panel-radius) .85rem .85rem;max-height:min(85dvh,calc(100dvh - max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),16px) - 16px))}}
+@media(forced-colors:active){.attention-count,.attention-text,.shelf>summary h2,.work-mark,.source-link,.link{color:LinkText}.work-entry[open],.attention-row[open],[data-selected]{outline:1px solid CanvasText}.step-strip{border:1px solid CanvasText}.step-strip>i{background:Highlight}.pane-scroll,.evidence-preview{mask-image:none!important}}
+/* Density corrections from the first rendered A review: on wide screens the
+   owner queue is a right-pane task list rather than a left-pane stack. */
+.workspace[data-layout=wide] .inspector-overview .task-section{margin-bottom:1.35rem}
+.workspace[data-layout=wide] .task-evidence{max-block-size:2.86em}
+.workspace[data-layout=wide] .task-evidence[data-overflow]{mask-image:linear-gradient(to bottom,#000 64%,transparent 100%)}
+.inspector-top{justify-content:flex-end}
+.task-section .task-more>summary{padding-top:.27rem;padding-bottom:.27rem}
+.shelf.working{margin-top:0}
+/* R3: keep the desktop inspector navigation outside its scrolling content.
+   No row can paint under the Back control. Reserve actual composer space in
+   modal position, not merely in its maximum height. */
+.inspector-shell{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;min-width:0;overflow:hidden}
+.workspace[data-layout=wide] .inspector-shell{border-left:1px solid var(--line);padding-left:clamp(18px,2.6vw,32px)}
+.workspace[data-layout=wide] .inspector-pane{border-left:0;padding-left:.2rem}
+.inspector-nav{grid-row:1;min-width:0}.inspector-pane{grid-row:2}.inspector-nav .inspector-top{position:static;background:var(--paper);margin:0;padding-right:.5rem}.workspace[data-layout=narrow] .inspector-shell{grid-row:1;grid-column:1}
+.workspace[data-layout=narrow] .task-evidence.enlarged-evidence{display:none}
+.queue-line{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;min-width:0;flex:1}.queue-total{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:400}.queue-context{font-weight:400}
+.task-section{padding-bottom:.05rem}.task-section .section-heading{margin-bottom:.18rem}.thread-cluster{margin:.06rem 0 .25rem}.cluster-label{padding-block:.12rem .05rem}
+.next-preview{display:block;color:var(--ink);font-size:var(--ui-meta);line-height:1.4;margin-top:.06rem;max-block-size:2.8em;overflow:hidden}.next-preview>span:first-child{color:var(--petrol);font-weight:var(--ui-medium)}
+/* Unobtrusive shelf name stays present when reading a long working list. Search
+   already has a persistent filter, so it uses ordinary section headers. */
+.list-pane:not(:has(.search-section)) .shelf>summary{position:sticky;top:0;z-index:2;background:var(--paper)}
+@container inbox (max-width:17em){.workspace[data-layout=narrow] .task-evidence.enlarged-evidence{display:block;max-block-size:2.86em}.task-evidence[data-overflow]{mask-image:linear-gradient(to bottom,#000 63%,transparent)}.queue-context{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.queue-line{gap:.15rem}.next-preview{max-block-size:4.2em}}
+dialog{position:fixed;inset:max(var(--safe-area-top,0px),12px) max(var(--safe-area-right,0px),12px) max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),12px) max(var(--safe-area-left,0px),12px);height:fit-content;margin:auto;max-height:calc(100dvh - max(var(--safe-area-top,0px),12px) - max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),12px))}
+@media(max-width:37.5rem){dialog{inset-block-start:auto;inset-block-end:max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),8px);inset-inline:max(var(--safe-area-left,0px),8px) max(var(--safe-area-right,0px),8px);margin:0;width:auto!important;max-width:none;max-height:min(85dvh,calc(100dvh - max(var(--safe-area-bottom,0px),var(--host-occlusion-bottom,0px),8px) - max(var(--safe-area-top,0px),8px)))}}
+
+/* The compact count is needed only when high text scaling hides the breakdown. */
+.queue-total{display:none}@container inbox (max-width:17em){.queue-total{display:inline}}
+/* Local presentation read/change marks, never task acknowledgements. A single
+   count filters actual changed records without reordering state priority. */
+.record-change-marker{display:block;color:var(--petrol);font-size:var(--ui-meta);font-weight:var(--ui-medium);line-height:1.35;margin-bottom:.05rem}
+.changed-strip{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:var(--hit);padding:.25rem .25rem .25rem .4rem;color:var(--petrol);font-size:var(--ui-meta);font-weight:var(--ui-medium);border-radius:.6rem}
+.changed-strip svg{width:1rem;height:1rem;color:var(--soft)}.review-scope{margin-left:.5rem;color:var(--soft)}
+.change-notice{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .65rem;flex-wrap:wrap;min-width:0;margin:.35rem 0 .65rem;padding:0;color:var(--petrol);font-size:var(--ui-meta);line-height:1.43}
+.change-notice>div{flex:1;min-width:0}.change-notice strong{display:block;font-weight:var(--ui-medium)}.change-notice>div>span{display:block;color:var(--soft)}.change-step-link,.mark-latest-viewed{display:inline-flex;align-items:center;min-height:44px;color:var(--petrol);font-size:var(--ui-meta);font-weight:var(--ui-medium);text-decoration:underline;text-underline-offset:3px;white-space:normal;max-width:100%;padding:0 .2rem}
+@media (hover:hover){.changed-strip:hover,.mark-latest-viewed:hover{background:var(--fill)}}
+@media(forced-colors:active){.record-change-marker,.changed-strip,.change-notice,.change-step-link,.mark-latest-viewed{color:LinkText}}
+/* A partially updated host may send fixed px metrics despite the user's root
+   scaling preference. Relative semantic floors do not double a larger host. */
+:root{--ui-body:max(var(--font-text-md-size,1rem),1rem);--ui-meta:max(var(--font-text-sm-size,.875rem),.875rem);--ui-title:max(var(--font-heading-sm-size,1.25rem),1.25rem)}
+/* Android owner screenshot: title/time must not squeeze long identity; the
+   exact source action remains in detail. Keep genuine next action and compact
+   platform/computer instead of repeating an entire long summary and agent. */
+#dock{display:flex;align-items:center;gap:.45rem;min-width:0;grid-area:1/1;flex-wrap:wrap}
+#dock h1{flex:none}#dock .refresh-check{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;max-width:100%;padding:.15rem .25rem;border-radius:.55rem;color:var(--soft);font-size:var(--ui-meta);line-height:1.35;font-weight:400;text-align:left}
+.refresh-glyph{font-size:1.1em;color:var(--petrol);line-height:1}.refresh-check:disabled{opacity:.65}.refresh-check:hover{background:var(--fill)}
+.workspace[data-layout=narrow] .toolbar{grid-template-columns:minmax(0,1fr) auto;gap:.05rem .3rem}
+.workspace[data-layout=narrow] #dock{grid-area:1/1/2/-1;justify-content:space-between}
+.workspace[data-layout=narrow] #reading-controls{grid-area:2/1;justify-self:start}.workspace[data-layout=narrow] #reading-controls .blood-case-reading{justify-content:flex-start}
+.workspace[data-layout=narrow] #search-action{grid-area:2/2;justify-self:end}
+.task-title{display:block;font-size:var(--ui-body);line-height:1.32}.task-meta-line{display:flex;align-items:baseline;justify-content:space-between;gap:.12rem .45rem;flex-wrap:wrap}.task-meta-line .task-context{flex:1 1 auto;min-width:0}.task-meta-line .row-time{margin-left:auto}
+.work-title-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.04rem .4rem}.work-title-line>strong{flex:0 1 auto;max-width:100%}.work-title-line>.row-time{margin-left:auto;max-width:100%}
+.next-preview{display:flex;align-items:baseline;gap:.22rem;max-block-size:none;overflow:visible}.next-prefix{flex:none}.next-text{display:block;min-width:0;flex:1;max-inline-size:100%}
+.caption-compact,.relation-compact,.changed-count-small,details.change-compact[data-disclosure-key]{display:none}
+.workspace[data-layout=narrow] .mobile-secondary{display:none}.workspace[data-layout=narrow] .agent-caption.has-compact .caption-full{display:none}.workspace[data-layout=narrow] .caption-compact,.workspace[data-layout=narrow] .relation-compact{display:inline}.workspace[data-layout=narrow] .relation-full{display:none}
+.workspace[data-layout=narrow] .work-bottom .relation-caption{margin-top:0;flex:none}.workspace[data-layout=narrow] .work-bottom{gap:.1rem .45rem}.workspace[data-layout=narrow] .work-bottom .agent-caption{flex:1 1 7rem}
+.change-normal>span{display:block;color:var(--soft)}.change-compact>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:.3rem;cursor:pointer}.change-compact>summary svg{width:1rem;height:1rem}
+@container inbox (max-width:17em){.workspace[data-layout=narrow] #dock{gap:.15rem}.workspace[data-layout=narrow] #dock .refresh-check{padding-inline:0}.workspace[data-layout=narrow] .toolbar{gap:.05rem .3rem}.work-title-line>.row-time{margin-left:0}.task-meta-line .row-time{margin-left:0}.search-section{position:static}.changed-count-normal,.change-normal{display:none}.changed-count-small,details.change-compact[data-disclosure-key]{display:block}.change-notice{margin:.25rem 0 .4rem}.change-notice>div{flex-basis:100%}}
+/* Specific searches have a single exact-destination link per result. An
+   optional native fold reveals other matching scopes without nested links. */
+.query-results{min-width:0}.match-group{margin:.65rem 0 1.15rem}.match-group>.section-heading{padding-inline:.25rem}.match-group-description{padding:.1rem .25rem .4rem;color:var(--soft)}
+.match-record-footer{display:flex;align-items:center;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap;padding:.35rem .25rem .1rem}.match-record-progress{color:var(--soft);margin:0}.match-record-more{flex:none;min-height:var(--hit)}
+.match-result{min-width:0;border-bottom:1px solid var(--line);padding:.15rem .1rem}.match-primary{display:grid;grid-template-columns:var(--row-rail) minmax(0,1fr) 1rem;gap:.45rem;align-items:start;min-width:0;min-height:var(--hit);padding:.55rem .35rem;border-radius:.65rem}.match-primary[data-selected]{background:var(--ground)}.match-copy{display:grid;gap:.13rem;min-width:0}.match-copy>.work-title-line{gap:.15rem .45rem}.match-state{font-size:var(--ui-meta);color:var(--soft);line-height:1.35}.match-state .record-change-marker{display:inline;margin-left:.3rem}.match-provenance{font-size:var(--ui-meta);color:var(--petrol);font-weight:var(--ui-medium);line-height:1.4}.match-excerpt{display:block;color:var(--ink);font-size:var(--ui-meta);line-height:1.43;overflow-wrap:anywhere;white-space:normal}.match-destination{color:var(--soft);font-size:var(--ui-meta);line-height:1.35}.match-primary>.row-chevron{align-self:start;margin-top:.3rem}.match-result>.source-link{margin-left:calc(var(--row-rail) + .8rem)}.match-alternatives{margin-left:calc(var(--row-rail) + .55rem);margin-bottom:.2rem}.match-alternatives>summary{min-height:44px;color:var(--soft);font-size:var(--ui-meta)}.match-alternative-list{padding:.1rem .25rem .3rem}.match-alternative{min-width:0;border-top:1px solid var(--line)}.match-alternative>a:not(.source-link){display:grid;grid-template-columns:minmax(0,1fr) 1rem;gap:.08rem .4rem;min-height:44px;padding:.45rem .15rem}.match-alternative>a>span{grid-column:1}.match-alternative>a>svg{grid-column:2;grid-row:1;width:1rem;height:1rem;color:var(--soft);align-self:center}.related-matches .match-provenance{color:var(--soft)}
+@media(hover:hover){.match-primary:hover,.match-alternative>a:hover{background:var(--fill)}}
+.match-result.running .match-state{color:var(--petrol);font-weight:var(--ui-medium)}.match-result .match-state.attention-text{color:var(--clay)}.evidence-preview[data-overflow]+.next-preview{margin-top:.18rem}
+.match-scope-status{color:var(--soft);font-size:var(--ui-meta);line-height:1.35}.match-alternative>a[data-selected]{background:var(--ground);border-radius:.5rem}.match-alternative .match-scope-status{grid-column:1}
+/* At enlarged text, decorative list rails must not steal space from actual
+   identity and evidence. Keep the same text size and the whole row target. */
+@container inbox (max-width:17em){.match-primary{grid-template-columns:22px minmax(0,1fr) 16px;gap:4px;padding-inline:.15rem}.match-primary .closed-mark,.match-primary .work-mark{width:22px;height:1.55rem}.match-primary .work-mark svg{width:18px;height:18px}.match-primary .row-chevron svg{width:16px;height:16px}.match-result>.source-link,.match-alternatives{margin-left:26px}.match-alternative>a:not(.source-link){grid-template-columns:minmax(0,1fr) 16px;gap:4px}.match-alternative>a>svg{width:16px;height:16px}}
+.task-section[tabindex]:focus{outline:2px solid var(--focus);outline-offset:3px;border-radius:.35rem}
+/* The reading controls retain their exact normal 14px type/15px icon.
+   A host-only accessibility scale must enlarge them along with Inbox text. */
+#reading-controls .blood-case-reading button{font-size:max(.875rem,var(--ui-meta));gap:max(.35rem,.35em)}#reading-controls .blood-case-reading button svg{width:max(15px,.9375em);height:max(15px,.9375em)}
+/* Mobile navigation: keep state-first disclosure at ordinary text size. A
+   genuinely focused record uses the same source-backed summary as a real link. */
+.mobile-focus-link{color:inherit;text-decoration:none;display:grid;min-width:0}
+.mobile-focus-link:focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+.inline-return{display:flex;align-items:center;gap:.45rem;min-height:44px;max-width:100%;margin-top:.45rem;padding-inline:.15rem;text-align:left;color:var(--petrol);font-size:var(--ui-meta);font-weight:var(--ui-medium)}
+.inline-return svg{width:1rem;height:1rem;flex:none}
+/* Changed count is orientation rather than a second persistent search toolbar.
+   Explicit search still reveals the same source-aware query and filter. */
+.compact-changed-context{position:static;padding:.1rem .25rem .4rem}.compact-changed-context .search-count{margin:.1rem 0;color:var(--soft);display:flex;align-items:baseline;gap:.22rem .45rem;flex-wrap:wrap;font-size:var(--ui-meta)}
+.compact-changed-context .compact-change-visible{color:var(--petrol);font-weight:var(--ui-medium)}.compact-changed-context .review-scope{margin-left:0}.scope-small{display:none}
+/* Actual refresh remains reachable on a mounted mobile detail/search route.
+   It retains the existing read tool, accessible last-check label and hit size. */
+.mobile-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:.15rem;min-width:0;flex-wrap:nowrap}
+.mobile-header-actions .refresh-icon{flex:none}.mobile-header-actions .refresh-icon .refresh-glyph{font-size:max(1.15rem,var(--ui-meta));line-height:1;color:var(--petrol)}.mobile-header-actions .refresh-icon[aria-busy=true]{opacity:.6}
+.workspace[data-layout=narrow] .toolbar:has(.mobile-header-actions) #dock{grid-area:1/1;min-width:0}
+.workspace[data-layout=narrow] .toolbar:has(.mobile-header-actions) #search-action{grid-area:1/2;align-self:start}
+.workspace[data-layout=narrow] .toolbar:has(.mobile-header-actions) #reading-controls{grid-area:2/1/3/-1;min-width:0}
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] #dock{grid-area:1/1;min-width:0}
+ .workspace[data-layout=narrow] #search-action{grid-area:1/2;align-self:start}
+ .workspace[data-layout=narrow] #reading-controls{grid-area:2/1/3/-1;min-width:0}
+ .workspace[data-layout=narrow] #dock:has(>h1:not(.visually-hidden)){display:contents}
+ .workspace[data-layout=narrow] #dock h1{grid-area:1/1;align-self:start}
+ .workspace[data-layout=narrow] #dock .refresh-check{grid-area:2/1/3/-1;justify-self:start;max-width:100%;padding-inline:0}
+ .workspace[data-layout=narrow] #dock .refresh-check time{white-space:nowrap}
+ .workspace[data-layout=narrow] .toolbar:has(#dock > h1:not(.visually-hidden)) #reading-controls{grid-area:3/1/4/-1}
+}
+
+#source-sheet{width:29rem}#source-url{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;min-height:var(--hit);padding:.5rem .6rem;font-size:var(--ui-meta)}.source-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .75rem;margin:.5rem 0;color:var(--petrol)}.source-actions button{background:var(--surface);border-radius:.6rem;padding:.5rem .65rem;min-height:var(--hit);font-size:var(--ui-meta);font-weight:var(--ui-medium)}#source-sheet p{font-size:var(--ui-meta);color:var(--soft);line-height:1.45}#source-copy{background:var(--petrol);color:var(--paper)}#source-copy:disabled{opacity:.65}#source-select{background:transparent;color:var(--petrol)}@media(forced-colors:active){#source-copy{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
+
+/* Keep a usable query field at enlarged narrow widths, without reducing
+   reader or input text. The real filter retains its full accessible name,
+   and the compact count visibly identifies its current scope. */
+.search-count-small{display:none}
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context){padding-bottom:.2rem}
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .search-top{display:grid;grid-template-columns:minmax(0,1fr) max(44px,1.4em);gap:.25rem;align-items:stretch}
+ .workspace[data-layout=narrow] .search-field{padding:.3rem .4rem;gap:.2rem}
+ .workspace[data-layout=narrow] .search-field>svg{display:none}
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .filter-trigger{justify-content:center;align-items:center;padding:0;min-width:44px}
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .filter-trigger>span,.workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .search-count-full,.workspace[data-layout=narrow] .search-section .scope-full{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+ .workspace[data-layout=narrow] .search-count-small{display:inline}
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .search-count{display:flex;align-items:baseline;gap:.22rem .45rem;flex-wrap:wrap;margin:.2rem 0 0}
+ .workspace[data-layout=narrow] .search-section:not(.compact-changed-context) .review-scope{margin-left:0}
+ .workspace[data-layout=narrow] .search-section .scope-small{display:inline}
+ .workspace[data-layout=narrow] .match-group{margin:.35rem 0 .8rem}
+ .workspace[data-layout=narrow] .match-group>.section-heading{gap:.15rem .25rem;padding-inline:.1rem}
+}
+
+/* A source chooser reveals actual recorded destinations only when ambiguous. */
+.match-source-choices,.match-result>.match-source-prefix{margin-inline-start:calc(var(--row-rail) + var(--row-gap) + .25rem)}
+.match-source-list{margin:.12rem 0 .45rem;border-inline-start:1px solid var(--line);padding-inline-start:.55rem;min-width:0}
+.match-source-choice{display:grid;min-width:0;margin:.12rem 0 .35rem}
+.match-source-choice>.source-link{min-width:0;justify-self:start}
+.match-source-address{font-size:var(--ui-meta);color:var(--soft);line-height:1.35;overflow-wrap:anywhere;word-break:normal;display:block;padding:.05rem .25rem .25rem;min-width:0}
+.match-source-shared{margin-inline-start:calc(var(--row-rail) + var(--row-gap) + .25rem)}
+
+@container inbox (max-width:17em){
+ .match-source-choices,.match-source-shared,.match-result>.match-source-prefix{margin-inline-start:.12rem}
+ .match-source-list{padding-inline-start:.25rem}
+ .match-source-choice>.source-link{justify-self:stretch}
+}
+
+.match-scope-time{display:block;color:var(--soft);font-size:var(--ui-meta);line-height:1.35}
+
+/* The filter title and Close belong to the sheet, not its long choice list.
+   Keep native dialog open/close semantics and scroll only the choices. */
+#filter-sheet[open]{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#filter-sheet[open] #filter-choices{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+/* An independently scrolling flex list must not shrink wrapped enlarged
+   labels to their minimum tap height. Keep the actual natural row height. */
+#filter-sheet[open] .state-choice{flex:none}
+@media (max-width:360px){
+ #filter-sheet[open]{padding-inline:.6rem}
+ #filter-sheet[open] .state-choice{padding-inline:.3rem;gap:.3rem}
+}
+
+.shelf.stalled>summary h2{color:var(--clay)}.shelf.planned>summary h2{color:var(--soft)}
+
+
+/* A single state/access row; native disclosure at large type or many states. */
+.cap-state-glance{margin:.05rem 0 .25rem;min-width:0}.cap-state-glance:not([data-compact=true])>summary:not(:focus){display:none}.cap-state-glance[data-compact=true]>summary,.cap-state-glance>summary:focus{display:flex;align-items:center;justify-content:space-between;gap:.3rem;min-height:44px;padding:.2rem .25rem;cursor:pointer;font-size:var(--ui-body);font-weight:550;list-style:none}.cap-state-glance>summary>svg{width:1rem;height:1rem;flex:none;color:var(--soft)}.cap-state-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 .5rem;min-width:0;padding:0 .25rem}.cap-state-links>a{display:flex;align-items:center;gap:.2rem;min-height:44px;font-size:var(--ui-meta);color:var(--ink);font-weight:400;text-decoration:none;padding:0;white-space:normal}.cap-state-links>a b{font-weight:550;font-variant-numeric:tabular-nums;color:var(--soft)}.cap-state-links .cap-index-capacity{margin-left:auto;justify-content:flex-end;min-height:44px;padding:0;background:none;border-radius:0}.cap-index-capacity>svg{width:.9rem;height:.9rem;flex:none;color:var(--soft)}.cap-state-glance[data-compact=true] .cap-state-links{display:grid;gap:0}.cap-state-glance[data-compact=true] .cap-state-links>a{justify-content:space-between;padding:.2rem .25rem;border-bottom:1px solid var(--line);font-size:var(--ui-body)}.cap-state-glance[data-compact=true] .cap-index-capacity{margin:0}.cap-state-links>a:focus-visible,.cap-state-glance>summary:focus-visible{outline:2px solid var(--focus);outline-offset:1px}.cap-state-links>a:hover,.cap-state-glance>summary:hover{background:var(--fill)}
+
+.cap-glance-large-label{display:none}
+@container inbox (max-width:17em){.cap-state-glance{margin:0}.cap-state-glance[data-compact=true]>summary{line-height:1.25;padding:2px .15rem;min-height:44px}.cap-glance-normal-label{display:none}.cap-glance-large-label{display:inline}}
+
+/* Keep the fallback's actual address and actions immediately reachable at
+   enlarged narrow text. The exact source label remains the accessible name. */
+#source-neutral-title,.source-action-short{display:none}
+#source-sheet[open]{container:source / inline-size;display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-auto-rows:max-content;align-content:start;padding-inline:min(1rem,20px);padding-block:min(.75rem,16px) min(1rem,20px)}
+#source-sheet[open]>.sheethead,#source-url,#source-sheet>.source-actions,#source-feedback{grid-column:1/-1}
+@container source (max-width:12em){
+ #source-sheet .sheethead{display:contents}
+ #source-neutral-title{display:block;grid-column:1;grid-row:1;font-size:var(--ui-body);line-height:1.25;align-self:center;margin-bottom:.3rem}
+ #close-source{grid-column:2;grid-row:1;align-self:center}
+ #source-url{grid-column:1/-1;grid-row:2;padding-block:.3rem}
+ #source-sheet .source-actions{grid-column:1/-1;grid-row:3;gap:.2rem .3rem;margin:.3rem 0 .15rem}
+ #source-sheet .source-actions button{padding:.25rem .4rem}
+ #source-sheet .source-action-full{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+ #source-sheet .source-action-short{display:inline}
+ #source-name{grid-column:1/-1;grid-row:5;font-size:var(--ui-meta);font-weight:var(--ui-medium);line-height:var(--meta-line);margin:.15rem 0 .2rem}
+ #source-feedback{grid-column:1/-1;grid-row:4}
+}
+
+
+/* The selected record is a single Strata-like object, not a row painted on
+   top of a second sheet. Closed anatomy, rails, exact time positions and
+   density are unchanged. Latest evidence can be read without mistaking it
+   for secondary identity metadata; status tone is not a decorative tag. */
+:root{--record-evidence:color-mix(in srgb,var(--ink) 82%,var(--paper));--record-open-radius:1.35rem}
+.work-entry .evidence-preview{color:var(--record-evidence)}
+.shelf.waiting>summary h2{color:var(--ink)}
+.shelf.finished>summary h2{color:var(--soft)}
+.work-entry:is(.done,.failed,.interrupted,.cancelled) .work-mark{color:var(--soft)}
+.work-entry:is(.stale,.unverified,.stalled) .work-mark{color:var(--clay)}
+.work-entry:is([open],[data-selected]),.task-record[open]{border-radius:var(--record-open-radius)}
+.work-entry:is([open],[data-selected])>summary,.task-record[open]>summary{border-radius:var(--record-open-radius) var(--record-open-radius) .55rem .55rem}
+@media(hover:hover){
+  .work-entry:is([open],[data-selected])>summary:not([data-motion-press]):not(:active),
+  .task-record[open]>summary:not([data-motion-press]):not(:active){background:transparent}
+}
+@media(forced-colors:active){.work-entry .evidence-preview{color:CanvasText}.work-entry:is(.done,.failed,.interrupted,.cancelled,.stale,.unverified,.stalled) .work-mark{color:LinkText}}
+
+
+/* Extreme text-size reflow: concise owner count, full task reason in the reveal, and full-width reading column for the actual next action. */
+.task-count-large{display:none}
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] .task-count-full{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .workspace[data-layout=narrow] .task-count-large{display:inline}
+ .workspace[data-layout=narrow] .task-section .section-heading{gap:.15rem .4rem}
+ .workspace[data-layout=narrow] .task-record .task-evidence.enlarged-evidence{display:none}
+ .workspace[data-layout=narrow] #list-pane .task-record .compact-detail .dv-preview-repeat{display:block}
+ .workspace[data-layout=narrow] .next-preview{display:block}
+ .workspace[data-layout=narrow] .next-text{display:block}
+ /* Icon is redundant with the visible request/handoff type; at enlarged
+    size it costs a whole title line. Keep the chevron and full title. */
+ .workspace[data-layout=narrow] .task-record>summary{grid-template-columns:minmax(0,1fr) 16px}
+ .workspace[data-layout=narrow] .task-record>summary>.task-icon{display:none}
+ .workspace[data-layout=narrow] .task-record>summary>.task-copy{grid-column:1;grid-row:1}
+ .workspace[data-layout=narrow] .task-record>summary>.row-chevron{grid-column:2;grid-row:1}
+}
+
+/* The focused title needs to remain below its sticky state heading. Browser
+   focus/scroll-to motion keeps the same target; reserve header clearance. */
+@container inbox (max-width:17em){
+ .list-pane:not(:has(.search-section)) .shelf .mobile-focus-link{scroll-margin-block-start:max(44px,1.8em)}
+}
+
+/* A complete useful source sentence is the compact preview. Never dissolve
+   or clip part of that sentence; the actual disclosure provides full evidence. */
+.work-entry .row-excerpt,.work-entry .row-excerpt[data-overflow]{max-block-size:none;overflow:visible;mask-image:none}
+.task-record .task-evidence,.task-record .task-evidence[data-overflow]{max-block-size:none;overflow:visible;mask-image:none}
+
+.row-excerpt-deferred{display:block;color:var(--soft);font-size:var(--ui-meta);line-height:1.35;margin-top:.12rem}
+
+/* Changes describe genuine affected entities, then reveal exact scoped links. */
+.changed-action-notice .change-labels{color:var(--soft);margin-top:.1rem}
+.changed-action-notice .change-review-fold>summary,.changed-action-notice .change-destination{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;width:100%;padding:.25rem .1rem;text-align:left;white-space:normal;color:var(--petrol);font-size:var(--ui-meta);font-weight:550;list-style:none;border-radius:.5rem}
+.changed-action-notice .change-destination{color:var(--ink);text-decoration:none}
+.changed-action-notice .change-destination>span{display:grid;gap:.1rem;min-width:0}
+.changed-action-notice .change-destination small{display:block;color:var(--soft)}
+.changed-action-notice .change-review-fold>summary>svg,.changed-action-notice .change-destination>svg{width:1rem;height:1rem;color:var(--soft);flex:none}
+.changed-action-notice .change-review-body{padding:.1rem .15rem .3rem}
+.changed-action-notice .change-review-body h4,.changed-action-notice .change-removed{font-size:var(--ui-meta);font-weight:400;color:var(--soft);line-height:1.4;margin:.2rem 0}
+.changed-action-notice .change-destination+.change-destination{border-top:1px solid var(--line);border-radius:0}
+@media(hover:hover){.changed-action-notice .change-review-fold>summary:hover,.changed-action-notice .change-destination:hover{background:var(--surface)}}
+@container inbox (max-width:17em){.changed-action-notice .change-review-fold>summary>svg,.changed-action-notice .change-destination>svg{width:16px;height:16px}}
+
+/* One counted review fold preserves compact orientation without repeating
+   category labels at enlarged type. Full categories remain inside the fold. */
+.changed-action-notice .change-labels-large,.changed-action-notice .change-count-short,.changed-action-notice .change-category-only{display:none}
+.changed-action-notice .change-review-body h4:not(:first-child){margin-top:.65rem}
+@container inbox (max-width:17em){
+ .changed-action-notice:not(.change-single) .change-labels-normal{display:none}
+ .changed-action-notice .change-labels-large,.changed-action-notice .change-count-short,.changed-action-notice .change-category-only{display:block}
+ .changed-action-notice .change-count-detail{display:none}
+}
+
+/* Owner decisions need action; a completed handoff is reviewable evidence.
+   Text and icon carry this meaning even without the supporting duotone. */
+.task-record.handoff-record .task-copy strong{color:var(--ink)}
+.task-record.handoff-record .task-icon{color:var(--petrol)}
+.task-request-count{color:var(--clay);font-weight:var(--ui-medium)}
+.task-handoff-count{color:var(--soft);font-weight:var(--ui-medium)}
+@media(forced-colors:active){.task-request-count,.task-handoff-count,.task-record.handoff-record .task-copy strong,.task-record.handoff-record .task-icon{color:CanvasText}}
+/* Landscape or a reported composer can leave the actual scroll pane too
+   short for a sticky search block and an actionable result at the same time.
+   Let the controls scroll naturally in that pane, not based on device labels. */
+#list-pane{container:inbox-list / size}
+@container inbox-list (max-height:12em){.search-section{position:static}}
+
+
+/* Keep the exact previous scope in the accessible name. At an effective
+   narrow reading measure, the semantic caption trades repeated long titles
+   for space without clipping, ellipses, or reduced user text size. */
+.back-caption-compact{display:none}
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] .back-caption-full{display:none}
+ .workspace[data-layout=narrow] .back-caption-compact{display:inline}
+}
+
+/* A mixed state exposes actual thread/project counts without inventing a chat group.
+   At effective large type keep active shelf priority rails compact; the finished
+   shelf exposes its type split without displacing current work or moving its rail
+   when opening. The complete spoken count is retained for every mixed shelf. */
+.shelf-type-count{font-size:var(--ui-meta);color:var(--soft);font-weight:400;line-height:1.25;margin-inline-start:auto;text-align:right;min-width:0}
+.shelf>summary:has(>.shelf-type-count)>svg{margin-left:0;flex:none}
+@container inbox (max-width:17em){
+ .shelf:not(.finished) .shelf-type-count{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .shelf:not(.finished)>summary:has(>.shelf-type-count)>svg{margin-left:auto}
+ .shelf.finished>summary:has(>.shelf-type-count){display:grid;grid-template-columns:max-content auto minmax(0,1fr) max-content;gap:.12rem .35rem;align-items:center}
+ .shelf.finished>summary:has(>.shelf-type-count)>h2{grid-column:1;grid-row:1}
+ .shelf.finished>summary:has(>.shelf-type-count)>.shelf-count{grid-column:2;grid-row:1}
+ .shelf.finished>summary:has(>.shelf-type-count)>svg{grid-column:4;grid-row:1}
+ .shelf.finished>summary>.shelf-type-count{grid-column:1/-1;grid-row:2;justify-self:start;margin-inline-start:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
+}
+
+/* A terminal review is already grouped under handoffs. At large narrow
+   text keep the complete actual action and record name, but stop repeating
+   the section's status phrase; full exact context remains spoken. */
+.task-context-compact{display:none}
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] .task-context-full{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .workspace[data-layout=narrow] .task-context-compact{display:inline}
+}
+
+/* The shorter terminal context still says what its actual timestamp means. */
+@container inbox (max-width:17em){
+ .workspace[data-layout=narrow] .task-record.handoff-record .task-time-qualifier{position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;border:0!important}
+}
+
+/* One connected family rail, regardless of how many native disclosure pages. */
+.cluster-more>summary{position:relative;padding-inline:calc(var(--row-rail) + .25rem) .25rem;gap:.45rem;}
+.cluster-more>.more-body{padding-block:0;}
+
+/* An exceptionally short actual Home pane cannot keep a fixed state rail
+   and a full nested source target visible together. Let only that rail flow. */
+@container inbox-list (max-height:6em){
+ #list-pane:not(:has(.search-section)) .shelf:not([data-motion-sticky-anchor])>summary{position:static}
+}
+
+/* A normal phone also uses a whole semantic caption if the real previous
+   title would occupy more than two lines; accessible name remains exact. */
+.workspace[data-layout=narrow] .back-link[data-adaptive-caption] .back-caption-full{display:none}
+.workspace[data-layout=narrow] .back-link[data-adaptive-caption] .back-caption-compact{display:inline}
+
+.source-link[aria-busy="true"]{cursor:progress}
+
+/* Forced colors removes shadows and can give the modal the same Canvas as its background. */
+@media(forced-colors:active){dialog[open]{outline:2px solid CanvasText;outline-offset:-2px}}
+
+/* A task group reveals exact work within one existing record. Keep the
+   project rail compact and do not confuse recorded open steps with requests. */
+.task-work-group>summary{display:grid;grid-template-columns:var(--row-rail) minmax(0,1fr) 1rem;align-items:start;gap:var(--row-gap);padding:.35rem .25rem;min-height:var(--hit);color:var(--ink)}
+.task-work-group>summary>.task-icon{color:var(--petrol)}
+.task-group-copy{min-width:0;display:block;overflow-wrap:anywhere}
+.task-group-copy strong{display:block;color:var(--ink);font-size:var(--ui-body);font-weight:var(--ui-medium);line-height:1.32}
+.task-group-copy small{display:block;color:var(--soft);font-size:var(--ui-meta);font-weight:400;line-height:var(--meta-line);margin-top:.08rem}
+.task-work-group>.task-work-body{margin-inline-start:.35rem;padding-inline-start:.4rem;border-inline-start:1px solid var(--line)}
+.task-step-page>summary,.task-record-page>summary{padding-inline-start:.25rem}
+@container inbox (max-width:17em){.task-work-group>summary{grid-template-columns:22px minmax(0,1fr) 16px;gap:4px;padding:.35rem .12rem}.task-work-group>summary>svg{width:16px;height:16px}.task-work-group>.task-work-body{margin-inline-start:.12rem;padding-inline-start:.2rem}}
