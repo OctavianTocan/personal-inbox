@@ -1,0 +1,159 @@
+{
+  "layout": {
+    "compactTwoLineRow": 72,
+    "desktopTwoLineRow": 72,
+    "leadingSlot": 20,
+    "listGutter": 16,
+    "minAction": 48,
+    "mobileAppBar": 64,
+    "trailingSlot": 20,
+    "workToolDesktopTarget": 56
+  },
+  "shape": {
+    "card": 12,
+    "dialog": 28,
+    "inner": 4,
+    "medium": 12,
+    "outer": 16,
+    "toolOuter": 24
+  },
+  "spacing": {
+    "four": 32,
+    "half": 4,
+    "joint": 2,
+    "one": 8,
+    "oneAndHalf": 12,
+    "three": 24,
+    "two": 16
+  },
+  "stateOpacityPercent": {
+    "hover-layer": 8,
+    "press-layer": 10
+  },
+  "typefaces": {
+    "brand": "Manrope Variable",
+    "plain": "DM Sans Variable"
+  },
+  "typescale": {
+    "body-large": {
+      "emphasizedWeight": 500,
+      "family": "plain",
+      "lineHeight": 24.0,
+      "size": 16.0,
+      "tracking": 0.5,
+      "weight": 400
+    },
+    "body-medium": {
+      "emphasizedWeight": 500,
+      "family": "plain",
+      "lineHeight": 20.0,
+      "size": 14.0,
+      "tracking": 0.25,
+      "weight": 400
+    },
+    "body-small": {
+      "emphasizedWeight": 500,
+      "family": "plain",
+      "lineHeight": 16.0,
+      "size": 12.0,
+      "tracking": 0.4,
+      "weight": 400
+    },
+    "display-large": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 64.0,
+      "size": 57.0,
+      "tracking": -0.25,
+      "weight": 400
+    },
+    "display-medium": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 52.0,
+      "size": 45.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "display-small": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 44.0,
+      "size": 36.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "headline-large": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 40.0,
+      "size": 32.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "headline-medium": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 36.0,
+      "size": 28.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "headline-small": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 32.0,
+      "size": 24.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "label-large": {
+      "emphasizedWeight": 700,
+      "family": "plain",
+      "lineHeight": 20.0,
+      "size": 14.0,
+      "tracking": 0.1,
+      "weight": 500
+    },
+    "label-medium": {
+      "emphasizedWeight": 700,
+      "family": "plain",
+      "lineHeight": 16.0,
+      "size": 12.0,
+      "tracking": 0.5,
+      "weight": 500
+    },
+    "label-small": {
+      "emphasizedWeight": 700,
+      "family": "plain",
+      "lineHeight": 16.0,
+      "size": 11.0,
+      "tracking": 0.5,
+      "weight": 500
+    },
+    "title-large": {
+      "emphasizedWeight": 500,
+      "family": "brand",
+      "lineHeight": 28.0,
+      "size": 22.0,
+      "tracking": 0.0,
+      "weight": 400
+    },
+    "title-medium": {
+      "emphasizedWeight": 700,
+      "family": "plain",
+      "lineHeight": 24.0,
+      "size": 16.0,
+      "tracking": 0.15,
+      "weight": 500
+    },
+    "title-small": {
+      "emphasizedWeight": 700,
+      "family": "plain",
+      "lineHeight": 20.0,
+      "size": 14.0,
+      "tracking": 0.1,
+      "weight": 500
+    }
+  }
+}

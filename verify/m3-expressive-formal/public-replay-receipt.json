@@ -1,0 +1,110 @@
+{
+  "controls_rejected": [
+    "reject-wrong-type-size",
+    "reject-wrong-family-routing",
+    "reject-stock-desktop-56",
+    "reject-heading-format-leak",
+    "reject-rattle-guard-bypass"
+  ],
+  "elaborator_sha256": "66a22c26bc4f8f8c4d0f5a648f8d7875f83fa92c7036967422e5152d3da759f1",
+  "kernel": {
+    "binary_sha256": "601557fe3a69c6f9d8eded17caec8f585b8e6780206fb1f23058c5d758ef662a",
+    "kernel": "new",
+    "modules": {
+      "Components": {
+        "checked_kernel_items": [
+          "96"
+        ],
+        "core_sha256": "c0e400ce9297f0aa5f693ae75be3382678807e1eaf77c1df3010e0a68140f72e",
+        "named_axiom_free_claims": 30,
+        "native_extensions": []
+      },
+      "Gate": {
+        "checked_kernel_items": [
+          "23"
+        ],
+        "core_sha256": "9e917be111958618d59f526cd4f028636879abb001f0e9462d57c9468d0341fa",
+        "named_axiom_free_claims": 3,
+        "native_extensions": [
+          "nat"
+        ]
+      },
+      "Learning": {
+        "checked_kernel_items": [
+          "47"
+        ],
+        "core_sha256": "ee5439a965b0bc1941913308f399b459c496d859c7d6e26240ffb5326933a794",
+        "named_axiom_free_claims": 4,
+        "native_extensions": []
+      },
+      "Policy": {
+        "checked_kernel_items": [
+          "74"
+        ],
+        "core_sha256": "c7096f8025832486be39b60e188d0bf246c22e54a2d164b8af54a6bbe316ab11",
+        "named_axiom_free_claims": 17,
+        "native_extensions": []
+      },
+      "Source19": {
+        "checked_kernel_items": [
+          "18"
+        ],
+        "core_sha256": "f1e8808415204fa16d23e00ce6d8dc76faff7e8eb2fdf8e4a2793919262c7055",
+        "named_axiom_free_claims": 2,
+        "native_extensions": []
+      },
+      "Tokens": {
+        "checked_kernel_items": [
+          "66"
+        ],
+        "core_sha256": "3b0c7182602c5b7ef66722487111a0bbd7d1f74f5a738fd9c5a925f236bbe0a0",
+        "named_axiom_free_claims": 1,
+        "native_extensions": []
+      }
+    }
+  },
+  "modules_admitted": {
+    "gate": [
+      [
+        "Lib.antt",
+        "6"
+      ]
+    ],
+    "project": [
+      [
+        "Components.antt",
+        "31"
+      ],
+      [
+        "Tokens.antt",
+        "7"
+      ],
+      [
+        "Learning.antt",
+        "9"
+      ],
+      [
+        "Lib.antt",
+        "0"
+      ],
+      [
+        "Policy.antt",
+        "22"
+      ],
+      [
+        "Source19.antt",
+        "4"
+      ]
+    ],
+    "specs": [
+      [
+        "Lib.antt",
+        "3"
+      ]
+    ]
+  },
+  "rattle_source_sha256": "768c1f954eacb075ffd823e8563517226ea371ab1df40e676272345df6098a04",
+  "rattle_specs_sha256": "641428f7cb5e448b880a3b2861e6381c900f4abca75b425e073a2217c5b6dd13",
+  "scope": "Public reference declaration model and pure Rattle expression contracts; no source binding to a live renderer, compiler/MIR refinement, or global design certification.",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+}

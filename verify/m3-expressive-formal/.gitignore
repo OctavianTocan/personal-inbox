@@ -1,0 +1,4 @@
+upstream/
+cache/
+**/__pycache__/
+**/bazel-*

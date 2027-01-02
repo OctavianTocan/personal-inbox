@@ -1,0 +1,63 @@
+-- Pure policy model. No claims about current renderer without an evidence binding.
+from std.Bool use Bool, true, false, not, ◌&&◌, ◌||◌
+from std.Path use refl, ◌≡◌
+
+pub data TextKind : Type 0 where
+  heading metadata label paragraph : TextKind
+
+abbrev pub readingAllowed : TextKind → Bool
+readingAllowed paragraph = true
+readingAllowed heading = false
+readingAllowed metadata = false
+readingAllowed label = false
+
+-- All special treatments are checked separately; no exception exempts an entire node.
+abbrev pub readingCheck : TextKind → Bool → Bool → Bool → Bool
+readingCheck kind bionic code colour = readingAllowed kind || not (bionic || code || colour)
+
+pub headingClean : readingCheck heading false false false ≡ true
+headingClean = refl
+pub headingBionicRejected : readingCheck heading true false false ≡ false
+headingBionicRejected = refl
+pub headingCodeRejected : readingCheck heading false true false ≡ false
+headingCodeRejected = refl
+pub headingColourRejected : readingCheck heading false false true ≡ false
+headingColourRejected = refl
+pub metadataColourRejected : readingCheck metadata false false true ≡ false
+metadataColourRejected = refl
+pub labelBionicRejected : readingCheck label true false false ≡ false
+labelBionicRejected = refl
+pub proseExceptionPreserved : (b c s : Bool) → readingCheck paragraph b c s ≡ true
+proseExceptionPreserved b c s = refl
+
+-- Font customization can waive the font-family comparison only, not size, lead,
+-- weight, tracking, host accessibility, or proof/source binding.
+abbrev pub typographyCheck : Bool → Bool → Bool → Bool → Bool → Bool → Bool
+typographyCheck fontMatches approvedFont sizeMatches leadMatches weightMatches trackingMatches =
+  (fontMatches || approvedFont) && sizeMatches && leadMatches && weightMatches && trackingMatches
+
+pub approvedFontAccepted : typographyCheck false true true true true true ≡ true
+approvedFontAccepted = refl
+pub wrongSizeStillRejected : typographyCheck false true false true true true ≡ false
+wrongSizeStillRejected = refl
+pub wrongLeadingStillRejected : typographyCheck false true true false true true ≡ false
+wrongLeadingStillRejected = refl
+pub wrongWeightStillRejected : typographyCheck false true true true false true ≡ false
+wrongWeightStillRejected = refl
+pub wrongTrackingStillRejected : typographyCheck false true true true true false ≡ false
+wrongTrackingStillRejected = refl
+
+-- Host padding/navigation/optic focus are positive obligations; never waivers.
+abbrev pub acceptance : Bool → Bool → Bool → Bool → Bool → Bool → Bool
+acceptance sourceBound typographyOk readingOk hostOk componentsOk semanticOk =
+  sourceBound && typographyOk && readingOk && hostOk && componentsOk && semanticOk
+pub noSourceCannotPass : (t r h c s : Bool) → acceptance false t r h c s ≡ false
+noSourceCannotPass t r h c s = refl
+pub hostFailureCannotPass : acceptance true true true false true true ≡ false
+hostFailureCannotPass = refl
+pub componentFailureCannotPass : acceptance true true true true false true ≡ false
+componentFailureCannotPass = refl
+pub readingFailureCannotPass : acceptance true true false true true true ≡ false
+readingFailureCannotPass = refl
+pub idealModelPass : acceptance true true true true true true ≡ true
+idealModelPass = refl

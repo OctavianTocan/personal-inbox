@@ -1,0 +1,44 @@
+-- Proof obligations for four Learning UI roles against the InboxM3.Tokens model.
+-- Finite numeric model only; the historic rendering is not reproduced here.
+from std.Bool use false
+from std.Nat use ℕ
+from std.Path use refl, ◌≡◌
+from InboxM3.Tokens use Metrics, Role, official, bodyMedium, bodySmall, titleLargeEmphasized, titleMedium
+
+pub data LearningRole : Type 0 where
+  sectionHeading noteTitle narrative metadata : LearningRole
+
+abbrev pub googleRole : LearningRole → Role
+googleRole sectionHeading = titleLargeEmphasized
+googleRole noteTitle = titleMedium
+googleRole narrative = bodyMedium
+googleRole metadata = bodySmall
+
+-- Historical measured numeric roles, expressed in hundredths of CSS px.
+abbrev pub rendered : LearningRole → Metrics
+rendered sectionHeading = record { size = 2200; lead = 2800; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+rendered noteTitle = record { size = 1600; lead = 2400; trackingMagnitude = 15; trackingNegative = false; weight = 500 }
+rendered narrative = record { size = 1400; lead = 2000; trackingMagnitude = 25; trackingNegative = false; weight = 400 }
+rendered metadata = record { size = 1200; lead = 1600; trackingMagnitude = 40; trackingNegative = false; weight = 400 }
+
+pub officialLearningMetrics : (r : LearningRole) → rendered r ≡ official (googleRole r)
+officialLearningMetrics sectionHeading = refl
+officialLearningMetrics noteTitle = refl
+officialLearningMetrics narrative = refl
+officialLearningMetrics metadata = refl
+
+-- Owner-specific spacing contract, *not* falsely attributed to Google.
+pub data DepthTransition : Type 0 where
+  same deeper shallower : DepthTransition
+
+abbrev pub depthGapPx : DepthTransition → ℕ
+depthGapPx same = 0
+depthGapPx deeper = 4
+depthGapPx shallower = 8
+
+pub noGapOnSameDepth : depthGapPx same ≡ 0
+noGapOnSameDepth = refl
+pub subordinateGap : depthGapPx deeper ≡ 4
+subordinateGap = refl
+pub parentGap : depthGapPx shallower ≡ 8
+parentGap = refl

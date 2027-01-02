@@ -1,0 +1,135 @@
+-- Historical numeric declaration model, checked against the pinned Google token definitions.
+-- This public reference has no binding to a current renderer or the receiving repository.
+-- This is a finite declaration-level proof, not a renderer correctness proof.
+from InboxM3.Tokens use Family, brand, plain, officialFamily, Role, Metrics, Conforms, bodyLarge, bodyLargeEmphasized, bodyMedium, bodyMediumEmphasized, bodySmall, bodySmallEmphasized, displayLarge, displayLargeEmphasized, displayMedium, displayMediumEmphasized, displaySmall, displaySmallEmphasized, headlineLarge, headlineLargeEmphasized, headlineMedium, headlineMediumEmphasized, headlineSmall, headlineSmallEmphasized, labelLarge, labelLargeEmphasized, labelMedium, labelMediumEmphasized, labelSmall, labelSmallEmphasized, titleLarge, titleLargeEmphasized, titleMedium, titleMediumEmphasized, titleSmall, titleSmallEmphasized
+from std.Bool use true, false
+from std.Path use refl, ◌≡◌
+
+abbrev pub declared : Role → Metrics
+declared bodyLarge = record { size = 1600; lead = 2400; trackingMagnitude = 50; trackingNegative = false; weight = 400 }
+declared bodyLargeEmphasized = record { size = 1600; lead = 2400; trackingMagnitude = 50; trackingNegative = false; weight = 500 }
+declared bodyMedium = record { size = 1400; lead = 2000; trackingMagnitude = 25; trackingNegative = false; weight = 400 }
+declared bodyMediumEmphasized = record { size = 1400; lead = 2000; trackingMagnitude = 25; trackingNegative = false; weight = 500 }
+declared bodySmall = record { size = 1200; lead = 1600; trackingMagnitude = 40; trackingNegative = false; weight = 400 }
+declared bodySmallEmphasized = record { size = 1200; lead = 1600; trackingMagnitude = 40; trackingNegative = false; weight = 500 }
+declared displayLarge = record { size = 5700; lead = 6400; trackingMagnitude = 25; trackingNegative = true; weight = 400 }
+declared displayLargeEmphasized = record { size = 5700; lead = 6400; trackingMagnitude = 25; trackingNegative = true; weight = 500 }
+declared displayMedium = record { size = 4500; lead = 5200; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared displayMediumEmphasized = record { size = 4500; lead = 5200; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared displaySmall = record { size = 3600; lead = 4400; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared displaySmallEmphasized = record { size = 3600; lead = 4400; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared headlineLarge = record { size = 3200; lead = 4000; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared headlineLargeEmphasized = record { size = 3200; lead = 4000; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared headlineMedium = record { size = 2800; lead = 3600; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared headlineMediumEmphasized = record { size = 2800; lead = 3600; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared headlineSmall = record { size = 2400; lead = 3200; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared headlineSmallEmphasized = record { size = 2400; lead = 3200; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared labelLarge = record { size = 1400; lead = 2000; trackingMagnitude = 10; trackingNegative = false; weight = 500 }
+declared labelLargeEmphasized = record { size = 1400; lead = 2000; trackingMagnitude = 10; trackingNegative = false; weight = 700 }
+declared labelMedium = record { size = 1200; lead = 1600; trackingMagnitude = 50; trackingNegative = false; weight = 500 }
+declared labelMediumEmphasized = record { size = 1200; lead = 1600; trackingMagnitude = 50; trackingNegative = false; weight = 700 }
+declared labelSmall = record { size = 1100; lead = 1600; trackingMagnitude = 50; trackingNegative = false; weight = 500 }
+declared labelSmallEmphasized = record { size = 1100; lead = 1600; trackingMagnitude = 50; trackingNegative = false; weight = 700 }
+declared titleLarge = record { size = 2200; lead = 2800; trackingMagnitude = 0; trackingNegative = false; weight = 400 }
+declared titleLargeEmphasized = record { size = 2200; lead = 2800; trackingMagnitude = 0; trackingNegative = false; weight = 500 }
+declared titleMedium = record { size = 1600; lead = 2400; trackingMagnitude = 15; trackingNegative = false; weight = 500 }
+declared titleMediumEmphasized = record { size = 1600; lead = 2400; trackingMagnitude = 15; trackingNegative = false; weight = 700 }
+declared titleSmall = record { size = 1400; lead = 2000; trackingMagnitude = 10; trackingNegative = false; weight = 500 }
+declared titleSmallEmphasized = record { size = 1400; lead = 2000; trackingMagnitude = 10; trackingNegative = false; weight = 700 }
+
+pub typographyDeclarationsMatch : (r : Role) → Conforms r (declared r)
+typographyDeclarationsMatch bodyLarge = refl
+typographyDeclarationsMatch bodyLargeEmphasized = refl
+typographyDeclarationsMatch bodyMedium = refl
+typographyDeclarationsMatch bodyMediumEmphasized = refl
+typographyDeclarationsMatch bodySmall = refl
+typographyDeclarationsMatch bodySmallEmphasized = refl
+typographyDeclarationsMatch displayLarge = refl
+typographyDeclarationsMatch displayLargeEmphasized = refl
+typographyDeclarationsMatch displayMedium = refl
+typographyDeclarationsMatch displayMediumEmphasized = refl
+typographyDeclarationsMatch displaySmall = refl
+typographyDeclarationsMatch displaySmallEmphasized = refl
+typographyDeclarationsMatch headlineLarge = refl
+typographyDeclarationsMatch headlineLargeEmphasized = refl
+typographyDeclarationsMatch headlineMedium = refl
+typographyDeclarationsMatch headlineMediumEmphasized = refl
+typographyDeclarationsMatch headlineSmall = refl
+typographyDeclarationsMatch headlineSmallEmphasized = refl
+typographyDeclarationsMatch labelLarge = refl
+typographyDeclarationsMatch labelLargeEmphasized = refl
+typographyDeclarationsMatch labelMedium = refl
+typographyDeclarationsMatch labelMediumEmphasized = refl
+typographyDeclarationsMatch labelSmall = refl
+typographyDeclarationsMatch labelSmallEmphasized = refl
+typographyDeclarationsMatch titleLarge = refl
+typographyDeclarationsMatch titleLargeEmphasized = refl
+typographyDeclarationsMatch titleMedium = refl
+typographyDeclarationsMatch titleMediumEmphasized = refl
+typographyDeclarationsMatch titleSmall = refl
+typographyDeclarationsMatch titleSmallEmphasized = refl
+
+-- Actual Brand/Plain routing; the font binary itself is a documented owner substitution.
+abbrev pub declaredFamily : Role → Family
+declaredFamily displayLarge = brand
+declaredFamily displayLargeEmphasized = brand
+declaredFamily displayMedium = brand
+declaredFamily displayMediumEmphasized = brand
+declaredFamily displaySmall = brand
+declaredFamily displaySmallEmphasized = brand
+declaredFamily headlineLarge = brand
+declaredFamily headlineLargeEmphasized = brand
+declaredFamily headlineMedium = brand
+declaredFamily headlineMediumEmphasized = brand
+declaredFamily headlineSmall = brand
+declaredFamily headlineSmallEmphasized = brand
+declaredFamily titleLarge = brand
+declaredFamily titleLargeEmphasized = brand
+declaredFamily titleMedium = plain
+declaredFamily titleMediumEmphasized = plain
+declaredFamily titleSmall = plain
+declaredFamily titleSmallEmphasized = plain
+declaredFamily bodyLarge = plain
+declaredFamily bodyLargeEmphasized = plain
+declaredFamily bodyMedium = plain
+declaredFamily bodyMediumEmphasized = plain
+declaredFamily bodySmall = plain
+declaredFamily bodySmallEmphasized = plain
+declaredFamily labelLarge = plain
+declaredFamily labelLargeEmphasized = plain
+declaredFamily labelMedium = plain
+declaredFamily labelMediumEmphasized = plain
+declaredFamily labelSmall = plain
+declaredFamily labelSmallEmphasized = plain
+
+pub typographyFamiliesMatch : (r : Role) → declaredFamily r ≡ officialFamily r
+typographyFamiliesMatch displayLarge = refl
+typographyFamiliesMatch displayLargeEmphasized = refl
+typographyFamiliesMatch displayMedium = refl
+typographyFamiliesMatch displayMediumEmphasized = refl
+typographyFamiliesMatch displaySmall = refl
+typographyFamiliesMatch displaySmallEmphasized = refl
+typographyFamiliesMatch headlineLarge = refl
+typographyFamiliesMatch headlineLargeEmphasized = refl
+typographyFamiliesMatch headlineMedium = refl
+typographyFamiliesMatch headlineMediumEmphasized = refl
+typographyFamiliesMatch headlineSmall = refl
+typographyFamiliesMatch headlineSmallEmphasized = refl
+typographyFamiliesMatch titleLarge = refl
+typographyFamiliesMatch titleLargeEmphasized = refl
+typographyFamiliesMatch titleMedium = refl
+typographyFamiliesMatch titleMediumEmphasized = refl
+typographyFamiliesMatch titleSmall = refl
+typographyFamiliesMatch titleSmallEmphasized = refl
+typographyFamiliesMatch bodyLarge = refl
+typographyFamiliesMatch bodyLargeEmphasized = refl
+typographyFamiliesMatch bodyMedium = refl
+typographyFamiliesMatch bodyMediumEmphasized = refl
+typographyFamiliesMatch bodySmall = refl
+typographyFamiliesMatch bodySmallEmphasized = refl
+typographyFamiliesMatch labelLarge = refl
+typographyFamiliesMatch labelLargeEmphasized = refl
+typographyFamiliesMatch labelMedium = refl
+typographyFamiliesMatch labelMediumEmphasized = refl
+typographyFamiliesMatch labelSmall = refl
+typographyFamiliesMatch labelSmallEmphasized = refl

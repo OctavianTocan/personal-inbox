@@ -1,0 +1,21 @@
+// A portable verification gate for extracted observations, NOT the Blood/WASM renderer.
+#[total]
+pub fn reading(paragraph: bool, bionic: bool, code: bool, colour: bool) -> bool
+    ensures { result ≡ specs.acceptReading paragraph bionic code colour }
+{
+    paragraph || !(bionic || code || colour)
+}
+#[total]
+pub fn verdict(source: bool, typography: bool, reading: bool, host: bool, components: bool, semantic: bool) -> bool
+    ensures { result ≡ specs.accept source typography reading host components semantic }
+{
+    source && typography && reading && host && components && semantic
+}
+
+// Unit normalization is an external extraction obligation. Comparison itself is exact.
+#[total]
+pub fn exact_metric(observed: u32, expected: u32) -> bool
+    ensures { result ≡ specs.exactMetric observed expected }
+{
+    observed == expected
+}

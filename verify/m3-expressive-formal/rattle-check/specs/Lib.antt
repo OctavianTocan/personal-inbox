@@ -1,0 +1,11 @@
+from std.Bool use Bool, ◌&&◌, ◌||◌, not
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+
+abbrev pub acceptReading : Bool → Bool → Bool → Bool → Bool
+acceptReading paragraph bionic code colour = paragraph || not (bionic || code || colour)
+abbrev pub accept : Bool → Bool → Bool → Bool → Bool → Bool → Bool
+accept source typography reading host components semantic = source && typography && reading && host && components && semantic
+
+abbrev pub exactMetric : ℕ → ℕ → Bool
+exactMetric observed expected = eqb observed expected

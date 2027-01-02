@@ -1,0 +1,217 @@
+{
+  "upstreamCommit": "3421d75124e71073f5aacf5746f8840e1835159f",
+  "version": "41.1.19",
+  "inputSha256": "770499a78124d258d250348411bb6de6b6d70fdcfd6e83605d1a96648ca67a2c",
+  "roles": {
+    "BodyLarge": {
+      "sizeSp": "16",
+      "lineHeightSp": "24.0",
+      "trackingSp": "0.5",
+      "weight": 400,
+      "typefaceToken": "Plain"
+    },
+    "BodyLargeEmphasized": {
+      "sizeSp": "16",
+      "lineHeightSp": "24.0",
+      "trackingSp": "0.5",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "BodyMedium": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.25",
+      "weight": 400,
+      "typefaceToken": "Plain"
+    },
+    "BodyMediumEmphasized": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.25",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "BodySmall": {
+      "sizeSp": "12",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.4",
+      "weight": 400,
+      "typefaceToken": "Plain"
+    },
+    "BodySmallEmphasized": {
+      "sizeSp": "12",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.4",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "DisplayLarge": {
+      "sizeSp": "57",
+      "lineHeightSp": "64.0",
+      "trackingSp": "-0.25",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "DisplayLargeEmphasized": {
+      "sizeSp": "57",
+      "lineHeightSp": "64.0",
+      "trackingSp": "-0.25",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "DisplayMedium": {
+      "sizeSp": "45",
+      "lineHeightSp": "52.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "DisplayMediumEmphasized": {
+      "sizeSp": "45",
+      "lineHeightSp": "52.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "DisplaySmall": {
+      "sizeSp": "36",
+      "lineHeightSp": "44.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "DisplaySmallEmphasized": {
+      "sizeSp": "36",
+      "lineHeightSp": "44.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineLarge": {
+      "sizeSp": "32",
+      "lineHeightSp": "40.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineLargeEmphasized": {
+      "sizeSp": "32",
+      "lineHeightSp": "40.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineMedium": {
+      "sizeSp": "28",
+      "lineHeightSp": "36.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineMediumEmphasized": {
+      "sizeSp": "28",
+      "lineHeightSp": "36.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineSmall": {
+      "sizeSp": "24",
+      "lineHeightSp": "32.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "HeadlineSmallEmphasized": {
+      "sizeSp": "24",
+      "lineHeightSp": "32.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "LabelLarge": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.1",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "LabelLargeEmphasized": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.1",
+      "weight": 700,
+      "typefaceToken": "Plain"
+    },
+    "LabelMedium": {
+      "sizeSp": "12",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.5",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "LabelMediumEmphasized": {
+      "sizeSp": "12",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.5",
+      "weight": 700,
+      "typefaceToken": "Plain"
+    },
+    "LabelSmall": {
+      "sizeSp": "11",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.5",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "LabelSmallEmphasized": {
+      "sizeSp": "11",
+      "lineHeightSp": "16.0",
+      "trackingSp": "0.5",
+      "weight": 700,
+      "typefaceToken": "Plain"
+    },
+    "TitleLarge": {
+      "sizeSp": "22",
+      "lineHeightSp": "28.0",
+      "trackingSp": "0.0",
+      "weight": 400,
+      "typefaceToken": "Brand"
+    },
+    "TitleLargeEmphasized": {
+      "sizeSp": "22",
+      "lineHeightSp": "28.0",
+      "trackingSp": "0",
+      "weight": 500,
+      "typefaceToken": "Brand"
+    },
+    "TitleMedium": {
+      "sizeSp": "16",
+      "lineHeightSp": "24.0",
+      "trackingSp": "0.15",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "TitleMediumEmphasized": {
+      "sizeSp": "16",
+      "lineHeightSp": "24.0",
+      "trackingSp": "0.15",
+      "weight": 700,
+      "typefaceToken": "Plain"
+    },
+    "TitleSmall": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.1",
+      "weight": 500,
+      "typefaceToken": "Plain"
+    },
+    "TitleSmallEmphasized": {
+      "sizeSp": "14",
+      "lineHeightSp": "20.0",
+      "trackingSp": "0.1",
+      "weight": 700,
+      "typefaceToken": "Plain"
+    }
+  }
+}

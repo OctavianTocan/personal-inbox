@@ -1,0 +1,131 @@
+-- Historical numeric component model and pinned Google tokens; no live renderer binding.
+-- Theorems include real deviations; no stock-conformance claim for custom components.
+from std.Nat use ℕ, zero, suc
+from std.Bool use Bool, false, true
+from std.Path use refl, ◌≡◌
+
+abbrev pub sameNat : ℕ → ℕ → Bool
+sameNat zero zero = true
+sameNat zero (suc n) = false
+sameNat (suc n) zero = false
+sameNat (suc n) (suc m) = sameNat n m
+
+-- MeasurementTokens.Space25; exact
+pub spaceJoint : sameNat 2 2 ≡ true
+spaceJoint = refl
+
+-- MeasurementTokens.Space50; exact
+pub spaceHalf : sameNat 4 4 ≡ true
+spaceHalf = refl
+
+-- MeasurementTokens.Space100; exact
+pub spaceOne : sameNat 8 8 ≡ true
+spaceOne = refl
+
+-- MeasurementTokens.Space150; exact
+pub spaceOneandhalf : sameNat 12 12 ≡ true
+spaceOneandhalf = refl
+
+-- MeasurementTokens.Space200; exact
+pub spaceTwo : sameNat 16 16 ≡ true
+spaceTwo = refl
+
+-- MeasurementTokens.Space300; exact
+pub spaceThree : sameNat 24 24 ≡ true
+spaceThree = refl
+
+-- MeasurementTokens.Space400; exact
+pub spaceFour : sameNat 32 32 ≡ true
+spaceFour = refl
+
+-- ShapeTokens.CornerValueExtraSmall; exact
+pub shapeInner : sameNat 4 4 ≡ true
+shapeInner = refl
+
+-- ShapeTokens.CornerValueLarge; exact
+pub shapeOuter : sameNat 16 16 ≡ true
+shapeOuter = refl
+
+-- ShapeTokens.CornerValueMedium; exact
+pub shapeMedium : sameNat 12 12 ≡ true
+shapeMedium = refl
+
+-- ShapeTokens.CornerValueMedium; exact
+pub shapeCard : sameNat 12 12 ≡ true
+shapeCard = refl
+
+-- ShapeTokens.CornerValueExtraLarge; exact
+pub shapeDialog : sameNat 28 28 ≡ true
+shapeDialog = refl
+
+-- ListTokens.ItemLeadingIconExpressiveSize; exact
+pub listLeadingslot : sameNat 20 20 ≡ true
+listLeadingslot = refl
+
+-- ListTokens.ItemTrailingIconExpressiveSize; exact
+pub listTrailingslot : sameNat 20 20 ≡ true
+listTrailingslot = refl
+
+-- ListTokens.ItemLeadingSpace; exact
+pub listListgutter : sameNat 16 16 ≡ true
+listListgutter = refl
+
+-- ListTokens.ItemTwoLineContainerHeight; exact
+pub listDesktoptwolinerow : sameNat 72 72 ≡ true
+listDesktoptwolinerow = refl
+
+-- ListTokens.ItemTwoLineContainerHeight; exact
+pub listCompacttwolinerow : sameNat 72 72 ≡ true
+listCompacttwolinerow = refl
+
+-- ListTokens.ItemBetweenSpace; exact
+pub listHorizontalgap : sameNat 12 12 ≡ true
+listHorizontalgap = refl
+
+-- ListTokens.ItemContainerExpressiveShape; exact
+pub listStateInner : sameNat 4 4 ≡ true
+listStateInner = refl
+
+-- ListTokens.ItemSelectedContainerExpressiveShape; exact
+pub listStateOuter : sameNat 16 16 ≡ true
+listStateOuter = refl
+
+-- ListTokens.ItemHoveredContainerExpressiveShape; exact
+pub listStateMedium : sameNat 12 12 ≡ true
+listStateMedium = refl
+
+-- AppBarSmallTokens.ContainerHeight; exact
+pub smallAppbarHeight : sameNat 64 64 ≡ true
+smallAppbarHeight = refl
+
+-- Google M3 accessibility designing/structure: 48x48 recommended; guidance
+pub touchMintarget : sameNat 48 48 ≡ true
+touchMintarget = refl
+
+-- ConnectedButtonGroupSmallTokens.BetweenSpace; exact
+pub connectedSeam : sameNat 2 2 ≡ true
+connectedSeam = refl
+
+-- ConnectedButtonGroupSmallTokens.InnerCornerCornerSize; custom vertical group; not stock small
+pub connectedInner : sameNat 4 8 ≡ false
+connectedInner = refl
+
+-- ConnectedButtonGroupSmallTokens.ContainerHeight; custom vertical group; 56px observed hitbox, not stock small
+pub connectedHeight : sameNat 56 40 ≡ false
+connectedHeight = refl
+
+-- Google M3 cards/specs; official component
+pub cardOuter : sameNat 12 12 ≡ true
+cardOuter = refl
+
+-- Google M3 cards/specs; official component
+pub cardPadding : sameNat 16 16 ≡ true
+cardPadding = refl
+
+-- StateLayerTokens.HoverOpacity; actual source CSS observed numeric literals
+pub stateHover : sameNat 8 8 ≡ true
+stateHover = refl
+
+-- StateLayerTokens.PressedOpacity; actual source CSS observed numeric literals
+pub statePress : sameNat 10 10 ≡ true
+statePress = refl

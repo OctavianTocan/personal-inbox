@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+use Rattle.inbox_m3.crate.needs as needs
+pub reading {𝓁} : needs.reading-needs {𝓁}
+reading = record { returns = λ known. grind_qf }
+pub verdict {𝓁} : needs.verdict-needs {𝓁}
+verdict = record { returns = λ known. grind_qf }
+
+pub exact_metric {𝓁} : needs.exact_metric-needs {𝓁}
+exact_metric = record { returns = λ known. grind_qf }
